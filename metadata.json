@@ -1,0 +1,6 @@
+{
+  "name": "Caregiver Relief Starter Kit",
+  "description": "A practical digital workbook and editable scripts pack helping family caregivers map their workload, communicate specific needs, and set realistic boundaries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

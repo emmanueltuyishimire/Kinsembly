@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  /* Configurable brand palette: warm cream, deep navy, muted teal, soft sage */
+  --color-canvas: #faf8f4;
+  --color-surface: #ffffff;
+  --color-surface-cream: #f2ede3;
+  --color-surface-sage: #ebf1ec;
+  --color-surface-muted: #eeece6;
+  --color-border: #dcd6ca;
+  --color-border-subtle: #eae5db;
+
+  /* Deep navy anchor & high-contrast ink */
+  --color-navy: #17273c;
+  --color-navy-hover: #0f1b2b;
+  --color-ink: #17273c;
+  --color-ink-secondary: #475666;
+  --color-ink-muted: #606e7d;
+
+  /* Muted teal primary action budget */
+  --color-accent: #245c5b;
+  --color-accent-hover: #1a4746;
+  --color-accent-soft: #e4efef;
+  --color-accent-contrast: #ffffff;
+
+  /* Restrained warm note for development/planned status labels */
+  --color-brass: #7f6030;
+  --color-warn-bg: #f6f0e3;
+  --color-warn-border: #dcd0b4;
+  --color-warn-ink: #5f4822;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-editorial {
+  box-shadow:
+    0 1px 2px rgba(23, 39, 60, 0.04),
+    0 10px 28px -14px rgba(23, 39, 60, 0.14);
+}
+
+.shadow-editorial-elevated {
+  box-shadow:
+    0 2px 6px rgba(23, 39, 60, 0.06),
+    0 20px 44px -18px rgba(23, 39, 60, 0.22);
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 39, 60, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 39, 60, 0.045) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
