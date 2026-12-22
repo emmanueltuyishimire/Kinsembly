@@ -15,12 +15,17 @@ import type { TierId } from "../config/siteConfig";
 
 export type AnalyticsEventName =
   | "landing_page_view"
+  | "page_view"
   | "hero_cta_click"
   | "comparison_interaction"
   | "preview_open"
   | "tier_checkout_click"
   | "freebie_signup_attempt"
-  | "freebie_signup_confirmed";
+  | "freebie_signup_confirmed"
+  | "tool_interaction"
+  | "tool_export"
+  | "blog_read"
+  | "contact_form_submit";
 
 export interface AnalyticsPayload {
   event: AnalyticsEventName;

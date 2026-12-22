@@ -1,43 +1,82 @@
 import { BRAND_CONFIG, PREVIEW_IMAGES } from "../config/siteConfig";
 
 export const NAV_LINKS = [
-  { label: "The Problem", href: "#problem" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Kits & Pricing", href: "#pricing" },
-  { label: "Preview", href: "#preview" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Home", href: "/" },
+  { label: "Free Tools", href: "/tools" },
+  { label: "Blog", href: "/blog" },
+  { label: "Products", href: "/products" },
+  { label: "About", href: "/about" },
 ];
 
 export const PROBLEM_ITEMS = [
   {
     number: "01",
-    title: "You're the person remembering everything",
-    text: "Appointments, refills, errands, paperwork, and unexpected calls keep landing on you by default.",
+    title: "You're the person everyone calls when something needs to be done",
+    text: "Appointments, prescription refills, urgent updates, and unexpected household issues keep landing on you by default.",
   },
   {
     number: "02",
-    title: "You coordinate appointments, errands, and updates",
-    text: "Relatives see occasional visits, not the constant planning, phone calls, and invisible admin filling your week.",
+    title: "Your siblings say they'll help, but commitments often go unfulfilled",
+    text: "Vague promises like 'let me know if you need anything' turn into forgotten tasks, missed check-ins, and last-minute cancellations.",
   },
   {
     number: "03",
-    title: "Siblings say they'll help, but nothing shifts",
-    text: "You still carry the responsibility because vague offers turn into forgotten tasks and last-minute cancellations.",
+    title: "You manage tasks nobody else sees",
+    text: "Relatives see occasional visits, not the constant phone calls, scheduling, paperwork, and behind-the-scenes coordination filling your week.",
   },
   {
     number: "04",
-    title: "Asking for help becomes another task to manage",
-    text: "Explaining what needs doing, following up, and checking whether it happened takes more energy than doing it yourself.",
+    title: "Your own work, family and personal time are suffering",
+    text: "Your job, household, sleep, and personal commitments are repeatedly interrupted because too much responsibility rests on one person.",
   },
   {
     number: "05",
-    title: "Your own life keeps getting pushed aside",
-    text: "Work, relationships, rest, and personal plans are repeatedly interrupted by caregiving demands.",
+    title: "Asking for help sometimes creates another argument",
+    text: "Bringing up the workload can trigger defensiveness or silence, making it feel easier to keep doing everything yourself.",
   },
   {
     number: "06",
-    title: "You can't easily take time off",
-    text: "Without a realistic backup plan, it is unclear who takes responsibility if you get sick or need a break.",
+    title: "You don't have a reliable backup arrangement",
+    text: "Without clear task ownership and backup contacts, it is unclear who steps in if you get sick or need time away.",
+  },
+];
+
+export const HOW_KINSEMBLY_HELPS_ITEMS = [
+  {
+    number: "01",
+    title: "Understand your caregiving workload",
+    description:
+      "Turn scattered weekly tasks, calls, errands, and invisible coordination into clear hours and categories you can review objectively.",
+  },
+  {
+    number: "02",
+    title: "Identify unassigned responsibilities",
+    description:
+      "Spot which recurring tasks have fallen to you by default and which have no agreed owner or backup.",
+  },
+  {
+    number: "03",
+    title: "Ask for specific contributions",
+    description:
+      "Replace broad pleas for help with concrete, time-bound requests tailored to local or long-distance siblings.",
+  },
+  {
+    number: "04",
+    title: "Track commitments",
+    description:
+      "Keep a straightforward written record of who agreed to what, upcoming deadlines, and calm follow-up steps.",
+  },
+  {
+    number: "05",
+    title: "Establish realistic boundaries",
+    description:
+      "Compare caregiving demands against your real capacity so you can define what you can safely continue and what must change.",
+  },
+  {
+    number: "06",
+    title: "Prepare backup arrangements",
+    description:
+      "Plan respite coverage, sick-day backups, and alternative support options before exhaustion or an urgent gap hits.",
   },
 ];
 
@@ -341,7 +380,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "tier-differences",
     question: "What is the difference between the three tiers?",
     answer:
-      "Tier 1 ($29.99 USD) helps one primary caregiver understand their workload, decide what must change, ask clearly, and set realistic limits. Tier 2 ($49.99 USD, planned) is intended to build on Tier 1 with tools to divide responsibilities, assign ownership, and track commitments across relatives. Tier 3 ($100.00 USD, planned) is intended for ongoing handoffs, contingency planning, and recurring family reviews. Tiers 2 and 3 are still in development and are not completed deliverables yet.",
+      "Tier 1 ($29.99 USD) helps one primary caregiver understand their workload, decide what must change, ask clearly, and set realistic limits. Tier 2 ($49.99 USD, planned) is intended to build on Tier 1 with tools to divide responsibilities, assign ownership, and track commitments across relatives. Tier 3 ($99.99 USD provisional, planned) is intended for ongoing handoffs, contingency planning, and recurring family reviews. Tiers 2 and 3 are still in development and are not completed deliverables yet.",
   },
   {
     id: "files-received",
@@ -377,13 +416,15 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "delivery",
     question: "How will I receive my purchase?",
     answer:
-      `Delivery setup placeholder: purchases will be processed through Polar once the checkout links are configured. Update exact download-access instructions and confirmation email details (plus support email ${BRAND_CONFIG.supportEmail}) in src/config/siteConfig.ts before launch.`,
+      BRAND_CONFIG.supportEmail !== "ADD_SUPPORT_EMAIL_HERE"
+        ? `Purchases are processed and delivered digitally through Polar. Download instructions and confirmation details are sent after checkout, and you can reach support at ${BRAND_CONFIG.supportEmail}.`
+        : "Digital purchases will be processed and delivered through Polar once checkout links are configured. Exact download instructions and support contact details will be published here prior to launch.",
   },
   {
     id: "refunds",
     question: "What is your refund policy for digital downloads?",
     answer:
-      "Refund policy placeholder: finalize and publish your digital-download refund terms in src/config/siteConfig.ts (and confirm alignment with Polar's merchant-of-record policies and applicable consumer laws) before accepting live payments.",
+      "Digital-download refund terms are being finalized in alignment with Polar's merchant-of-record policies and applicable consumer protection laws prior to accepting live payments.",
   },
 ];
 
@@ -395,6 +436,7 @@ export type ComparisonStatus =
 
 export interface PricingTier {
   id: 1 | 2 | 3;
+  slug: string;
   tierLabel: string;
   name: string;
   shortCoverTitle: string;
@@ -420,6 +462,7 @@ export interface PricingTier {
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: 1,
+    slug: "caregiver-relief-starter-kit",
     tierLabel: "Tier 1",
     name: "Caregiver Relief Starter Kit",
     shortCoverTitle: "Relief Starter Kit",
@@ -433,7 +476,7 @@ export const PRICING_TIERS: PricingTier[] = [
     price: "$29.99",
     currencyNote: "USD",
     coreOutcome: "UNDERSTAND AND TAKE ACTION",
-    availabilityLabel: "Current deliverables: PDF + DOCX",
+    availabilityLabel: "Planned deliverables: PDF + DOCX (Checkout awaiting Polar setup)",
     isAvailableConcept: true,
     description:
       "Map your workload, spot invisible responsibilities, decide what needs to change, prepare specific asks, and set realistic boundaries — even on your own.",
@@ -451,6 +494,7 @@ export const PRICING_TIERS: PricingTier[] = [
   },
   {
     id: 2,
+    slug: "family-responsibility-coordination-system",
     tierLabel: "Tier 2",
     name: "Family Responsibility Coordination System",
     shortCoverTitle: "Responsibility System",
@@ -477,26 +521,27 @@ export const PRICING_TIERS: PricingTier[] = [
       "Long-distance contribution & gap tracking (planned)",
       "Shared expense-recording templates (planned)",
     ],
-    ctaLabel: "Get the Family Coordination System — $49.99",
+    ctaLabel: "View Planned Scope — $49.99",
     footnote:
-      "In development: do not treat planned items as finished downloads until confirmed.",
+      "In development: not yet available for purchase until deliverables are finalized.",
   },
   {
     id: 3,
+    slug: "complete-family-care-system",
     tierLabel: "Tier 3",
-    name: "Complete Family Care Coordination System",
+    name: "Complete Family Care System",
     shortCoverTitle: "Complete Care System",
     seoSubtitle: "Family Care Planning Toolkit",
     intendedCustomer: "Families managing ongoing, changing care",
     bundleImage: PREVIEW_IMAGES.tier3Bundle,
     bundleAlt:
-      "Illustrative mockup of the three-piece Complete Family Care Coordination System workbook collection on cream stone",
+      "Illustrative mockup of the three-piece Complete Family Care System workbook collection on cream stone",
     coverTone: "slate",
     bundleContentsNote: "Full coordination system — in development",
-    price: "$100.00",
-    currencyNote: "USD",
+    price: "$99.99",
+    currencyNote: "USD (Provisional)",
     coreOutcome: "IMPLEMENT AND MAINTAIN",
-    availabilityLabel: "Planned · Scope being finalized",
+    availabilityLabel: "Planned · Scope & price provisional",
     isAvailableConcept: false,
     description:
       "Intended for families needing a repeatable long-term system for handoffs, individual sibling plans, backup coverage, and changing care needs.",
@@ -508,9 +553,9 @@ export const PRICING_TIERS: PricingTier[] = [
       "Family decision log & difficult conversation playbook (planned)",
       "Resource directory & accountability review process (planned)",
     ],
-    ctaLabel: "Explore the Complete System — $100",
+    ctaLabel: "View Planned Scope — $99.99",
     footnote:
-      "In development: final deliverables are not yet confirmed or available for download.",
+      "In development: provisional pricing and deliverables are not yet finalized or available for purchase.",
   },
 ];
 
@@ -640,7 +685,7 @@ export const TIER_PROGRESSION = [
   },
   {
     tier: "Tier 3",
-    price: "$100.00",
+    price: "$99.99 (Provisional)",
     outcome: "Implement and maintain",
     description:
       "For families who need a more comprehensive and repeatable system for ongoing coordination.",
