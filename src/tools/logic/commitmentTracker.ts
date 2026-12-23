@@ -1,3 +1,4 @@
+import { localIsoDate } from "../utils/dates";
 export type CommitmentStatus = "pending" | "confirmed" | "completed" | "missed";
 
 export interface FamilyCommitment {
@@ -12,7 +13,7 @@ export interface FamilyCommitment {
 const addDaysIso = (days: number) => {
   const d = new Date();
   d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
+  return localIsoDate(d);
 };
 
 export const DEFAULT_COMMITMENTS: FamilyCommitment[] = [
@@ -50,7 +51,7 @@ export interface CommitmentAnalysis {
 }
 
 export function analyzeCommitments(items: FamilyCommitment[]): CommitmentAnalysis {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localIsoDate();
   const in7Days = addDaysIso(7);
 
   const overdue = items.filter(
@@ -75,7 +76,7 @@ export function analyzeCommitments(items: FamilyCommitment[]): CommitmentAnalysi
 
 export function buildCommitmentFollowUpMessage(item: FamilyCommitment): string {
   const owner = item.owner.trim() || "there";
-  if (item.status === "missed" || (item.deadline && item.deadline < new Date().toISOString().slice(0, 10))) {
+  if (item.status === "missed" || (item.deadline && item.deadline < localIsoDate())) {
     return `Hi ${owner}, checking in on "${item.task}" which had a target date of ${item.deadline || "this week"}. Are you still able to complete this today, or should we switch to backup (${item.backupContact || "another option"})?`;
   }
   return `Hi ${owner}, quick reminder on "${item.task}" scheduled by ${item.deadline || "this week"}. Please reply once it's set so I know it's covered.`;

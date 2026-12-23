@@ -48,7 +48,7 @@ export function generateBoundaryStatements(input: BoundaryInput): {
   const altText =
     altList.length > 0 ? altList.map((a) => `- ${a}`).join("\n") : "- Discuss shared coverage or outside delivery options";
 
-  const spokenStatement = `I want ${parent}'s care to stay steady and sustainable. Starting ${when}, I can continue ${keepText}. What I can no longer absorb is ${stopText}. Going forward, ${changeText}. Let's look at these practical options together.`;
+  const spokenStatement = `I want ${parent}'s care to stay steady and sustainable. Starting ${when}, I can continue ${keepText}. What I can no longer absorb is ${stopText}. What needs to change: ${changeText}. Let's look at these practical options together.`;
 
   const writtenMessage = `Hi everyone,\n\nI'm sharing a clear update on what I can realistically sustain for ${parent}'s care starting ${when}.\n\nWhat I can continue covering reliably:\n${keepList.map((k) => `- ${k}`).join("\n") || "- Scheduled core tasks"}\n\nWhat I can no longer take on:\n${stopList.map((s) => `- ${s}`).join("\n") || "- Unplanned weekday/weekend overflow"}\n\nPractical alternatives we can choose from:\n${altText}\n\nPlease reply by Friday with which piece you can own or support so ${parent} has reliable coverage.`;
 

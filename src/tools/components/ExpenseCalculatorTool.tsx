@@ -257,6 +257,11 @@ export function ExpenseCalculatorTool() {
             <h2 className="font-display text-lg font-medium text-[var(--color-navy)]">
               Expense Log ({expenses.length})
             </h2>
+            {expenses.length === 0 ? (
+              <p className="mt-3 text-sm text-[var(--color-ink-secondary)]">
+                No shared expenses recorded yet.
+              </p>
+            ) : null}
             <ul className="mt-3 divide-y divide-[var(--color-border-subtle)] text-sm">
               {expenses.map((exp) => {
                 const payer =

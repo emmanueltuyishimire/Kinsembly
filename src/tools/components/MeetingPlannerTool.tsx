@@ -62,9 +62,12 @@ export function MeetingPlannerTool() {
                 type="number"
                 min={20}
                 max={180}
-                value={input.durationMinutes}
+                value={input.durationMinutes || ""}
                 onChange={(e) =>
-                  setInput({ ...input, durationMinutes: Math.max(20, Number(e.target.value)) })
+                  setInput({ ...input, durationMinutes: Number(e.target.value) })
+                }
+                onBlur={() =>
+                  setInput({ ...input, durationMinutes: Math.max(20, input.durationMinutes) })
                 }
                 className="mt-1.5 min-h-[40px] w-full rounded-md border border-[var(--color-border)] bg-[var(--color-canvas)] px-3 text-sm text-[var(--color-navy)] tabular-nums"
               />
@@ -132,7 +135,7 @@ export function MeetingPlannerTool() {
         <div className="space-y-6 lg:col-span-7">
           <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-editorial print-panel">
             <h2 className="font-display text-xl font-medium text-[var(--color-navy)]">
-              Personalized Meeting Agenda ({input.durationMinutes} min)
+              Personalized Meeting Agenda ({Math.max(20, input.durationMinutes)} min)
             </h2>
             <div className="mt-4 space-y-3">
               {plan.agendaItems.map((item) => (

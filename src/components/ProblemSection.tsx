@@ -11,7 +11,7 @@ export function ProblemSection() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.12em] text-[var(--color-brass)] uppercase">
-            RECOGNITION OF THE WORKLOAD
+            WHEN MOST OF IT FALLS TO YOU
           </p>
           <h2 className="mt-3 font-display text-[clamp(1.85rem,3vw,2.6rem)] font-medium leading-[1.15] tracking-tight text-[var(--color-navy)]">
             Does this sound familiar?

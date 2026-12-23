@@ -48,7 +48,7 @@ export function BlogIndexPage() {
               KINSEMBLY EDITORIAL · CAREGIVING GUIDES
             </p>
             <h1 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.12] tracking-tight text-[var(--color-navy)]">
-              Practical reading for families sharing elder care.
+              Practical reading for the sibling carrying most of the care.
             </h1>
             <p className="mt-4 max-w-[60ch] text-base leading-[1.68] text-[var(--color-ink-secondary)]">
               Honest, grounded articles on unequal sibling caregiving, invisible

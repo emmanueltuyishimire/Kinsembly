@@ -392,13 +392,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "printable",
     question: "Can I print the materials?",
     answer:
-      "Yes — the Tier 1 workbook is formatted as a printable and fillable PDF so you can type directly into it on a screen or print the specific worksheets you prefer to fill out on paper.",
+      "Yes — the Tier 1 workbook is planned as a printable and fillable PDF so you can type directly into it on a screen or print the specific worksheets you prefer to fill out on paper.",
   },
   {
     id: "editable-software",
     question: "Are the documents editable, and do I need special software?",
     answer:
-      "The Tier 1 communication scripts come in standard DOCX format, which opens in Microsoft Word, Google Docs, Apple Pages, or LibreOffice. No special caregiving app or subscription software is required. PDF files open in any standard browser or free PDF reader.",
+      "The Tier 1 communication scripts are planned in standard DOCX format, which opens in Microsoft Word, Google Docs, Apple Pages, or LibreOffice. No special caregiving app or subscription software is required. PDF files open in any standard browser or free PDF reader.",
   },
   {
     id: "medical-legal",
@@ -410,7 +410,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "international",
     question: "Can the products be used outside the United States?",
     answer:
-      "Yes. The language, worksheets, and scripts are intentionally written for an international English-speaking audience and avoid country-specific agencies or benefit rules. Pricing is displayed in USD; any currency conversion is handled at checkout once Polar is configured.",
+      "Yes. The language, worksheets, and scripts are intentionally written for an international English-speaking audience and avoid country-specific agencies or benefit rules. Pricing is displayed in USD; any currency conversion is handled at checkout.",
   },
   {
     id: "delivery",
@@ -418,13 +418,25 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer:
       BRAND_CONFIG.supportEmail !== "ADD_SUPPORT_EMAIL_HERE"
         ? `Purchases are processed and delivered digitally through Polar. Download instructions and confirmation details are sent after checkout, and you can reach support at ${BRAND_CONFIG.supportEmail}.`
-        : "Digital purchases will be processed and delivered through Polar once checkout links are configured. Exact download instructions and support contact details will be published here prior to launch.",
+        : "Checkout is not open yet. When it is, purchases will be processed and delivered digitally through Polar, and download instructions and support contact details will be published here.",
   },
   {
     id: "refunds",
     question: "What is your refund policy for digital downloads?",
     answer:
       "Digital-download refund terms are being finalized in alignment with Polar's merchant-of-record policies and applicable consumer protection laws prior to accepting live payments.",
+  },
+  {
+    id: "free-tools",
+    question: "Are the tools free, and where does what I type go?",
+    answer:
+      "The 15 tools are free and need no account. What you type is saved in your own browser and is not sent to a server. Tools open with sample entries so you can see how they work; replace them with your own. Do not enter government ID numbers, passwords, banking details or medical portal logins.",
+  },
+  {
+    id: "where-to-start",
+    question: "Where should I start if I am already overwhelmed?",
+    answer:
+      "Start with one thing. If you cannot explain how much you are doing, use the Workload Calculator. If you already know what you need from a sibling, use the Ask for Help generator. You do not need to finish every tool.",
   },
 ];
 
@@ -476,11 +488,11 @@ export const PRICING_TIERS: PricingTier[] = [
     price: "$29.99",
     currencyNote: "USD",
     coreOutcome: "UNDERSTAND AND TAKE ACTION",
-    availabilityLabel: "Planned deliverables: PDF + DOCX (Checkout awaiting Polar setup)",
+    availabilityLabel: "PDF + DOCX · checkout not yet open",
     isAvailableConcept: true,
     description:
       "Map your workload, spot invisible responsibilities, decide what needs to change, prepare specific asks, and set realistic boundaries — even on your own.",
-    highlightsHeading: "Included components",
+    highlightsHeading: "Planned components",
     highlights: [
       "Caregiving Workload Map & Capacity Check",
       "Keep / Hand Off / Reduce / Outside Help guide",
@@ -510,7 +522,6 @@ export const PRICING_TIERS: PricingTier[] = [
     coreOutcome: "DIVIDE AND COORDINATE",
     availabilityLabel: "Planned · Scope being finalized",
     isAvailableConcept: false,
-    popular: true,
     description:
       "Intended to build on Tier 1 with tools to divide responsibilities, assign clear ownership, coordinate long-distance help, and spot uncovered gaps.",
     highlightsHeading: "Planned additions (not yet finalized)",
@@ -574,7 +585,7 @@ export const COMPARISON_OVERVIEW_ROWS = [
   },
   {
     label: "Availability",
-    tier1: "Current kit (PDF + DOCX)",
+    tier1: "PDF + DOCX · checkout not yet open",
     tier2: "Planned · in development",
     tier3: "Planned · in development",
   },
@@ -691,3 +702,30 @@ export const TIER_PROGRESSION = [
       "For families who need a more comprehensive and repeatable system for ongoing coordination.",
   },
 ];
+
+export const TIER_STORIES: Record<1 | 2 | 3, { situation: string; change: string; notYet: string }> = {
+  1: {
+    situation:
+      "You are doing most of your parent's care, you are tired, and you are not sure how to explain the load or what to ask for first.",
+    change:
+      "You can see the work written down, decide what you can keep doing, and prepare a specific request or limit. It works even if no sibling takes part, and it cannot make anyone say yes.",
+    notYet:
+      "You already have relatives who agree to take on tasks and mainly need a shared record of who owns what. That is the focus of Tier 2.",
+  },
+  2: {
+    situation:
+      "Siblings or relatives have said they will help, but it is unclear who owns what, and promises get lost between messages.",
+    change:
+      "Planned to put responsibilities, owners, commitments, shared expenses and gaps into one written arrangement the family can check.",
+    notYet:
+      "You are still working out how much you carry or how to ask. Start with the free tools or Tier 1.",
+  },
+  3: {
+    situation:
+      "An arrangement exists, but your parent's needs, people's schedules and availability keep changing, and it falls back on you each time.",
+    change:
+      "Planned to help you hand off, review and adjust the arrangement over time, with backup cover for when someone cannot do their part.",
+    notYet:
+      "Responsibilities have not been agreed yet. Start with Tier 1, or with the free tools.",
+  },
+};

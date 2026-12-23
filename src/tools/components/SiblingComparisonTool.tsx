@@ -347,6 +347,11 @@ export function SiblingComparisonTool() {
           <h2 className="font-display text-xl font-medium text-[var(--color-navy)]">
             Unassigned responsibilities ({result.totalUnassignedHours.toFixed(1)} hrs/wk)
           </h2>
+          {unassigned.length === 0 ? (
+            <p className="mt-3 text-sm text-[var(--color-ink-secondary)]">
+              Nothing is listed as unassigned. Add anything that has no clear owner.
+            </p>
+          ) : null}
           <ul className="mt-4 space-y-2.5">
             {unassigned.map((u) => (
               <li

@@ -11,6 +11,7 @@ import {
   type FamilyCommitment,
 } from "../logic/commitmentTracker";
 import { copyToClipboard, useLocalStorageState } from "../utils/exportUtils";
+import { localIsoDate } from "../utils/dates";
 
 export function CommitmentTrackerTool() {
   const tool = getToolBySlug("family-commitment-tracker")!;
@@ -21,7 +22,7 @@ export function CommitmentTrackerTool() {
 
   const [task, setTask] = useState("");
   const [owner, setOwner] = useState("");
-  const [deadline, setDeadline] = useState(() => new Date().toISOString().slice(0, 10));
+  const [deadline, setDeadline] = useState(() => localIsoDate());
   const [backupContact, setBackupContact] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -182,8 +183,13 @@ export function CommitmentTrackerTool() {
 
       {/* Commitments Table / Cards */}
       <div className="mt-6 space-y-4 print-panel">
+        {items.length === 0 ? (
+          <p className="mt-3 text-sm text-[var(--color-ink-secondary)]">
+            No commitments yet. Add one thing someone has agreed to do.
+          </p>
+        ) : null}
         {items.map((item) => {
-          const today = new Date().toISOString().slice(0, 10);
+          const today = localIsoDate();
           const isOverdue =
             item.status !== "completed" &&
             (item.status === "missed" || (Boolean(item.deadline) && item.deadline < today));

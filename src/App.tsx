@@ -138,7 +138,7 @@ function AppShell() {
       <Modal
         isOpen={Boolean(activeCheckoutConfig)}
         onClose={() => setCheckoutNoticeTier(null)}
-        title="Checkout Not Yet Configured"
+        title="Checkout isn't open yet"
         subtitle={
           activeCheckoutConfig
             ? `Tier ${activeCheckoutConfig.tier} · ${activeCheckoutConfig.name} · ${activeCheckoutConfig.priceWithCurrency}`
@@ -153,29 +153,23 @@ function AppShell() {
                 aria-hidden="true"
               />
               <p>
-                This is a development placeholder for Tier{" "}
-                {activeCheckoutConfig.tier}. No payment has been processed and
-                no order has been placed.
+                The {activeCheckoutConfig.name} can&apos;t be purchased yet. No
+                payment has been taken and no order has been placed.
               </p>
             </div>
 
-            <div className="mt-5 space-y-3 text-sm leading-[1.65] text-[var(--color-ink-secondary)]">
-              <p>
-                Update the centralized checkout URL constant for this tier in{" "}
-                <code className="rounded bg-[var(--color-surface-muted)] px-1.5 py-0.5 text-xs font-medium text-[var(--color-navy)]">
-                  src/config/siteConfig.ts
-                </code>
-                :
-              </p>
-              <pre className="whitespace-pre-wrap break-all rounded-md border border-[var(--color-border)] bg-[var(--color-canvas)] p-3.5 text-xs text-[var(--color-navy)]">
-                {`export const ${activeCheckoutConfig.constantName} = "${activeCheckoutConfig.url}";`}
-              </pre>
-              <p>
-                Each product tier uses its own separate Polar checkout URL so
-                buyers are always routed to the exact tier they selected. No
-                payment details are collected on this website.
-              </p>
-            </div>
+            <p className="mt-5 text-sm leading-[1.65] text-[var(--color-ink-secondary)]">
+              You don&apos;t have to wait to get started. The{" "}
+              <Link
+                to="/tools"
+                onClick={() => setCheckoutNoticeTier(null)}
+                className="font-semibold text-[var(--color-accent)] underline underline-offset-2"
+              >
+                free tools
+              </Link>{" "}
+              can help you list what you&apos;re handling and draft a specific
+              request to a sibling today.
+            </p>
 
             <div className="mt-6 flex justify-end">
               <button
@@ -183,7 +177,7 @@ function AppShell() {
                 onClick={() => setCheckoutNoticeTier(null)}
                 className="min-h-[44px] rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] cursor-pointer"
               >
-                Close Notice
+                Close
               </button>
             </div>
           </>

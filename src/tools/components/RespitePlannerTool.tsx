@@ -78,7 +78,9 @@ export function RespitePlannerTool() {
           <p className="text-sm font-semibold">
             {analysis.readyForBreak
               ? "Essential safety tasks currently have assigned coverage."
-              : `Coverage gap detected: ${analysis.essentialUncovered.length} essential task(s) still need confirmed coverage before taking this break.`}
+              : input.tasks.length === 0
+                ? "Add the tasks your parent needs covered before planning a break."
+                : `Coverage gap detected: ${analysis.essentialUncovered.length} essential task(s) still need confirmed coverage before taking this break.`}
           </p>
           <p className="mt-1 text-xs leading-relaxed">
             Do not step away for respite until every essential care requirement

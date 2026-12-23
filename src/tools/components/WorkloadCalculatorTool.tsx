@@ -387,6 +387,11 @@ export function WorkloadCalculatorTool() {
             <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
               Share of total documented caregiving hours each week.
             </p>
+            {summary.byOwner.length === 0 ? (
+              <p className="mt-3 text-sm text-[var(--color-ink-secondary)]">
+                Add a task to see who is carrying what.
+              </p>
+            ) : null}
             <div className="mt-5 space-y-4">
               {summary.byOwner.map((item) => (
                 <div key={item.owner}>

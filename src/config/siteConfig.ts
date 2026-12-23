@@ -106,7 +106,7 @@ export const BRAND_CONFIG = {
   tagline: "Care works better together.",
   /** Short brand description used in footer and brand summaries. */
   description:
-    "Practical tools to help families share caregiving responsibilities, support aging parents and make family care more sustainable.",
+    "Kinsembly helps adult children caring for aging parents make responsibilities visible, ask siblings for meaningful help, and build a more manageable family care arrangement.",
   /** Replace with your registered domain (e.g., kinsembly.com). */
   domain: "ADD_YOUR_DOMAIN_HERE",
   /** Replace with your customer support email address. */

@@ -8,6 +8,15 @@ import { TOOLS_REGISTRY } from "../data/toolsRegistry";
 import { Link } from "../router/Router";
 import { trackEvent } from "../utils/analytics";
 
+const START_HERE = [
+  { need: "I am doing almost everything", tool: "caregiver-workload-calculator", article: "when-one-sibling-does-almost-everything-for-aging-parents" },
+  { need: "I need to ask a sibling for help", tool: "ask-sibling-for-help", article: "how-to-ask-your-siblings-for-specific-help" },
+  { need: "A sibling keeps breaking promises", tool: "family-commitment-tracker", article: "what-to-do-when-a-sibling-repeatedly-breaks-promises" },
+  { need: "I cannot keep going at this pace", tool: "caregiver-boundary-builder", article: "setting-boundaries-while-caring-for-an-aging-parent" },
+  { need: "A sibling lives far away", tool: "sibling-contribution-comparison", article: "how-long-distance-siblings-can-contribute-meaningfully" },
+  { need: "We are ready to divide the work", tool: "caregiving-task-assignment", article: "how-to-divide-caregiving-responsibilities-among-siblings" },
+];
+
 const EXTERNAL_RESOURCES = [
   {
     name: "National Institute on Aging — Caregiving",
@@ -54,12 +63,11 @@ export function ResourcesPage() {
               CAREGIVING RESOURCES HUB
             </p>
             <h1 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.12] tracking-tight text-[var(--color-navy)]">
-              Everything on Kinsembly, organized by what you need today.
+              Start with what is happening today.
             </h1>
             <p className="mt-4 max-w-[60ch] text-base leading-[1.68] text-[var(--color-ink-secondary)]">
-              Jump directly into free interactive calculators, practical sibling
-              communication guides, digital workbooks, or trusted public elder
-              care organizations.
+              Find the situation closest to yours. Each one links to a free tool
+              and a short guide. You do not need to do them all.
             </p>
           </div>
         </div>
@@ -67,6 +75,37 @@ export function ResourcesPage() {
 
       <section className="bg-[var(--color-canvas)]">
         <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {START_HERE.map((item) => {
+              const tool = TOOLS_REGISTRY.find((t) => t.slug === item.tool);
+              const article = BLOG_ARTICLES.find((a) => a.slug === item.article);
+              if (!tool || !article) return null;
+              return (
+                <li
+                  key={item.need}
+                  className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-editorial"
+                >
+                  <h2 className="font-display text-lg font-medium text-[var(--color-navy)]">
+                    {item.need}
+                  </h2>
+                  <Link
+                    to={tool.route}
+                    className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-[var(--color-accent)]"
+                  >
+                    <span>Use the {tool.shortTitle}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to={`/blog/${article.slug}`}
+                    className="mt-2 block text-sm text-[var(--color-ink-secondary)] underline underline-offset-2 hover:text-[var(--color-navy)]"
+                  >
+                    Read: {article.title}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
           <div className="grid gap-6 md:grid-cols-3">
             <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-editorial">
               <Wrench className="h-6 w-6 text-[var(--color-accent)]" aria-hidden="true" />

@@ -44,7 +44,7 @@ export function ContactPage() {
 
     if (!hasEndpoint) {
       setStatusNotice(
-        `Contact form backend is awaiting configuration (EMAIL_SIGNUP_ENDPOINT in src/config/siteConfig.ts). No message was transmitted or stored.`
+        "The contact form is not connected yet, so your message was not sent or saved. Please reach us through our official social channels."
       );
       return;
     }
@@ -65,9 +65,9 @@ export function ContactPage() {
       setName("");
       setEmail("");
       setMessage("");
-      setStatusNotice("Your message was submitted to the configured Kinsembly contact endpoint.");
+      setStatusNotice("Your message was sent to Kinsembly.");
     } catch {
-      setError("Could not reach the configured contact endpoint. Please try again later.");
+      setError("Your message could not be sent. Please try again later.");
     } finally {
       setSubmitting(false);
     }
@@ -93,7 +93,7 @@ export function ContactPage() {
             </h1>
             <p className="mt-4 text-base leading-[1.68] text-[var(--color-ink-secondary)]">
               Questions about our free interactive tools, upcoming workbook
-              tiers, or existing downloads? Reach out using our verified
+              tiers, or something that is not working? Reach out using our verified
               channels below.
             </p>
           </div>
@@ -193,11 +193,8 @@ export function ContactPage() {
                   </p>
                 ) : (
                   <div className="mt-3 rounded-md border border-[var(--color-warn-border)] bg-[var(--color-warn-bg)] p-3.5 text-xs text-[var(--color-warn-ink)]">
-                    <strong>Owner review required:</strong> Support email is
-                    currently placeholder{" "}
-                    <code>{BRAND_CONFIG.supportEmail}</code> in{" "}
-                    <code>src/config/siteConfig.ts</code>. Configure a live
-                    support inbox before public launch.
+                    A support email address has not been published yet. For now,
+                    please reach us through our official social channels.
                   </div>
                 )}
               </div>

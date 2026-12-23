@@ -10,6 +10,7 @@ import {
   FAQ_ITEMS,
   INCLUDED_GROUPS,
   PRICING_TIERS,
+  TIER_STORIES,
   WHO_IT_IS_FOR,
   WHO_IT_IS_NOT_FOR,
 } from "../data/landingContent";
@@ -151,11 +152,7 @@ export function ProductDetailPage({
                     {!checkoutConfigured ? (
                       <div className="mt-4 flex items-start gap-2.5 rounded-md border border-[var(--color-warn-border)] bg-[var(--color-warn-bg)] p-3.5 text-xs leading-relaxed text-[var(--color-warn-ink)]">
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                        <p>
-                          Polar checkout URL for Tier 1 is awaiting configuration in{" "}
-                          <code className="font-semibold">src/config/siteConfig.ts</code>.
-                          Clicking the button shows the configuration notice; no payment is collected yet.
-                        </p>
+                        <p>Checkout isn&apos;t open yet, so no payment can be taken.</p>
                       </div>
                     ) : null}
                     <p className="mt-3 text-xs leading-relaxed text-[var(--color-ink-muted)]">
@@ -171,9 +168,9 @@ export function ProductDetailPage({
                           In development — not yet available for purchase
                         </p>
                         <p className="mt-1 text-xs leading-relaxed">
-                          Final files and downloadable templates for {tier.tierLabel} are
-                          still being developed and verified. Purchase buttons are withheld
-                          until deliverables are complete and Polar checkout is configured.
+                          The files and downloadable templates for {tier.tierLabel} are
+                          still being developed. Purchase buttons will appear
+                          once the files are complete.
                         </p>
                       </div>
                     </div>
@@ -195,6 +192,21 @@ export function ProductDetailPage({
                   </div>
                 )}
               </div>
+
+              <dl className="mt-8 space-y-4 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-5">
+                {[
+                  { label: "The situation", text: TIER_STORIES[tier.id].situation },
+                  { label: "What it is meant to change", text: TIER_STORIES[tier.id].change },
+                  { label: "Start somewhere else if", text: TIER_STORIES[tier.id].notYet },
+                ].map((row) => (
+                  <div key={row.label}>
+                    <dt className="text-xs font-semibold text-[var(--color-accent)]">{row.label}</dt>
+                    <dd className="mt-1 text-sm leading-[1.65] text-[var(--color-ink-secondary)]">
+                      {row.text}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
 
               {/* Key Highlights */}
               <div className="mt-8">
@@ -225,7 +237,7 @@ export function ProductDetailPage({
         <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-surface)]">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
             <h2 className="font-display text-2xl font-medium text-[var(--color-navy)]">
-              Planned formats &amp; 16 included workbook components
+              Planned formats and 16 workbook components
             </h2>
             <div className="mt-6 grid gap-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-cream)]/55 p-6 md:grid-cols-2">
               {DELIVERABLE_FORMATS.map((fmt) => (

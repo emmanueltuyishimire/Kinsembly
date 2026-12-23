@@ -95,7 +95,7 @@ export function PricingSection({
         {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold tracking-[0.14em] text-[var(--color-accent)]">
-            PRODUCT SHOWCASE
+            WORKBOOKS AND PLANNING KITS
           </p>
           <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-medium leading-[1.13] tracking-tight text-[var(--color-navy)]">
             Find the support that matches what you need right now.
@@ -266,7 +266,7 @@ export function PricingSection({
             Tier 2 and Tier 3 represent product concepts currently in
             development; final contents are still being refined.{" "}
             {anyUnconfigured
-              ? "Unconfigured Polar checkout links display a setup notice rather than collecting payment. Purchase buttons are withheld on planned Tiers 2 and 3 until deliverables are finalized."
+              ? "Checkout is not open yet, so no payment can be taken. Tiers 2 and 3 are still in development."
               : "Tier 1 opens its dedicated Polar checkout page. Purchase buttons are withheld on planned Tiers 2 and 3 until deliverables are finalized."}{" "}
             See our{" "}
             {onOpenRefund ? (
@@ -337,7 +337,7 @@ export function PricingSection({
                   >
                     <span className="block">Coordination System</span>
                     <span className="mt-0.5 block text-xs font-semibold text-[var(--color-accent)] tabular-nums">
-                      Tier 2 · $49.99 · Most Popular
+                      Tier 2 · $49.99 · Planned
                     </span>
                   </th>
                   <th

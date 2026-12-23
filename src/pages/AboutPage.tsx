@@ -36,7 +36,7 @@ export function AboutPage() {
                 {BRAND_CONFIG.description}
               </p>
               <p className="mt-4 text-base leading-[1.7] text-[var(--color-ink-secondary)]">
-                Across millions of families, caring for an aging parent quietly
+                Caring for an aging parent often quietly
                 settles onto one adult child—the sibling who lives closest,
                 picks up the phone, tracks the paperwork, and absorbs every
                 unassigned task. Kinsembly exists to give that caregiver clear
@@ -68,7 +68,7 @@ export function AboutPage() {
               </h2>
               <ul className="mt-4 space-y-3 text-sm text-[var(--color-ink-secondary)]">
                 {[
-                  "An independent family caregiving coordination and educational resource platform.",
+                  "Independent, educational resources for adult children coordinating a parent's care with siblings and family.",
                   "Focused on making invisible care work visible, clarifying boundaries, and preparing specific requests.",
                   "Honest about limits: no workbook or calculator can force an unwilling sibling to contribute.",
                   "Not a medical provider, legal service, financial advisory firm, tax service, or elder-care management agency.",
@@ -87,7 +87,8 @@ export function AboutPage() {
               </h2>
               <p className="mt-3 text-sm leading-[1.68] text-[var(--color-ink-secondary)]">
                 Kinsembly was created by {FOUNDER_CONFIG.name} to build calm,
-                practical tools for families navigating aging-parent care.
+                practical tools for
+                adult children caring for aging parents.
               </p>
               <div className="mt-4">
                 <FounderLinkedInLink

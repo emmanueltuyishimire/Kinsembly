@@ -36,7 +36,7 @@ export function ToolsDirectoryPage() {
     <>
       <SeoHead
         title="Free Family Caregiving Tools | 15 Interactive Calculators & Planners | Kinsembly"
-        description="15 free browser-based caregiving tools: workload calculator, sibling comparison, ask-for-help message generator, boundary builder, respite planner, and more."
+        description="15 free tools for adult children caring for aging parents: see your caregiver workload, ask siblings for help, set boundaries and plan backup care."
         path="/tools"
       />
 
@@ -48,7 +48,7 @@ export function ToolsDirectoryPage() {
               FREE INTERACTIVE TOOL LIBRARY · 15 TOOLS
             </p>
             <h1 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.12] tracking-tight text-[var(--color-navy)]">
-              Practical caregiving tools that work right in your browser.
+              Free tools for when most of your parent&apos;s care falls to you.
             </h1>
             <p className="mt-4 max-w-[62ch] text-base leading-[1.68] text-[var(--color-ink-secondary)]">
               Map your hidden caregiving workload, compare family contributions,

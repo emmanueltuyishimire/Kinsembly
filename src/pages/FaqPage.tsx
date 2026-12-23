@@ -15,7 +15,7 @@ export function FaqPage() {
     <>
       <SeoHead
         title="Frequently Asked Questions | Kinsembly"
-        description="Answers to common questions about sharing family caregiving responsibilities, sibling refusal, product formats, Polar delivery, and educational scope."
+        description="Answers to common questions about sharing family caregiving responsibilities, siblings who will not help, the free tools and privacy, and workbook formats."
         path="/faq"
         structuredData={{
           "@context": "https://schema.org",
@@ -38,9 +38,8 @@ export function FaqPage() {
             Questions &amp; honest answers
           </h1>
           <p className="mt-3 max-w-[60ch] text-base leading-[1.68] text-[var(--color-ink-secondary)]">
-            Clear details on how Kinsembly&apos;s free tools and workbooks work,
-            what to do if siblings refuse to help, and current Polar checkout
-            setup status.
+            How the free tools and workbooks work, what happens to what you type,
+            and what you can still do if siblings refuse to help.
           </p>
         </div>
       </section>

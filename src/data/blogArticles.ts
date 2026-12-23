@@ -48,7 +48,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "when-one-sibling-does-almost-everything-for-aging-parents",
     title: "When One Sibling Does Almost Everything for Aging Parents",
     category: "Sibling Dynamics",
-    readingTimeMinutes: 7,
+    readingTimeMinutes: 2,
     publishedLabel: "Practical Guide",
     author: "Kinsembly Editorial",
     excerpt:
@@ -61,7 +61,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: "How one sibling ends up as the default caregiver",
         paragraphs: [
           "Rarely do families sit down and vote on who will carry 85 percent of an aging parent's care. Instead, the imbalance forms slowly: one sibling lives closer, works more flexibly, answers the phone fastest, or steps in during an initial health scare—and the temporary arrangement quietly becomes permanent.",
-          "As the National Institute on Aging notes in its family caregiving guidance, differing work schedules, geographic distances, and unspoken family roles often leave one person absorbing day-to-day coordination while others remain intermittently involved.",
+          "The National Institute on Aging notes that the person who lives nearby may take on most of the everyday responsibilities. Work flexibility and unspoken family roles can push the same way, leaving others only now and then involved.",
         ],
       },
       {
@@ -94,16 +94,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     sources: [
       {
-        title: "Caring for Aging Parents: Getting Started & Family Roles",
+        title: "Sharing Caregiving Responsibilities",
         organization: "National Institute on Aging (NIA)",
-        url: "https://www.nia.nih.gov/health/caregiving",
-        note: "Public educational resources on family caregiving coordination and role strain.",
+        url: "https://www.nia.nih.gov/health/caregiving/sharing-caregiving-responsibilities",
+        note: "How families can divide care, including the role of the person who lives closest.",
       },
       {
-        title: "Caregiving in the U.S. Research Overview",
-        organization: "AARP & National Alliance for Caregiving",
-        url: "https://www.aarp.org/caregiving/",
-        note: "Research and practical guidance on primary caregiver workload and family dynamics.",
+        title: "Caregiving with Your Siblings",
+        organization: "Family Caregiver Alliance",
+        url: "https://www.caregiver.org/resource/caregiving-with-your-siblings/",
+        note: "Sibling roles, unequal effort and asking directly for specific help.",
       },
     ],
     relatedToolSlugs: [
@@ -122,7 +122,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "how-to-ask-your-siblings-for-specific-help",
     title: "How to Ask Your Siblings for Specific Help",
     category: "Communication & Requests",
-    readingTimeMinutes: 6,
+    readingTimeMinutes: 2,
     publishedLabel: "Communication Guide",
     author: "Kinsembly Editorial",
     excerpt:
@@ -135,7 +135,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: "Why vague requests invite vague answers",
         paragraphs: [
           "Statements like 'I can't keep doing all of this alone' express real exhaustion, yet they leave the listener without a clear action. A sibling may feel defensive, assume someone else will respond, or reply with an equally vague 'Let me know what you need.'",
-          "Family Caregiver Alliance resources on family communication consistently emphasize replacing generalized frustration with specific, observable needs and direct requests.",
+          "Family Caregiver Alliance advises asking siblings directly and being specific about what you need.",
         ],
       },
       {
@@ -164,10 +164,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     sources: [
       {
-        title: "Holding a Family Meeting & Communicating Care Needs",
+        title: "Caregiving with Your Siblings",
+        organization: "Family Caregiver Alliance",
+        url: "https://www.caregiver.org/resource/caregiving-with-your-siblings/",
+        note: "Sibling roles, unequal effort and asking directly for specific help.",
+      },
+      {
+        title: "Holding a Family Meeting",
         organization: "Family Caregiver Alliance",
         url: "https://www.caregiver.org/resource/holding-family-meeting/",
-        note: "Practical communication frameworks for sharing caregiving needs with relatives.",
+        note: "How to talk through care needs and write down who agreed to what.",
       },
     ],
     relatedToolSlugs: [
@@ -186,7 +192,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "the-invisible-work-behind-caring-for-an-aging-parent",
     title: "The Invisible Work Behind Caring for an Aging Parent",
     category: "Invisible Workload",
-    readingTimeMinutes: 6,
+    readingTimeMinutes: 2,
     publishedLabel: "Workload Visibility",
     author: "Kinsembly Editorial",
     excerpt:
@@ -224,10 +230,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     sources: [
       {
-        title: "Caregiving for Family and Friends — Public Health Overview",
-        organization: "Centers for Disease Control and Prevention (CDC)",
-        url: "https://www.cdc.gov/caregiving/index.html",
-        note: "Overview of caregiving responsibilities, time demands, and caregiver wellbeing.",
+        title: "Getting Started With Caregiving",
+        organization: "National Institute on Aging (NIA)",
+        url: "https://www.nia.nih.gov/health/caregiving/getting-started-caregiving",
+        note: "The kinds of tasks caregiving involves, including appointments, bills and household work.",
       },
     ],
     relatedToolSlugs: [
@@ -246,7 +252,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "how-to-divide-caregiving-responsibilities-among-siblings",
     title: "How to Divide Caregiving Responsibilities Among Siblings",
     category: "Sibling Dynamics",
-    readingTimeMinutes: 7,
+    readingTimeMinutes: 2,
     publishedLabel: "Coordination Guide",
     author: "Kinsembly Editorial",
     excerpt:
@@ -283,10 +289,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     sources: [
       {
-        title: "Sharing Caregiving Responsibilities With Siblings",
-        organization: "AARP Caregiving Resource Center",
-        url: "https://www.aarp.org/caregiving/life-balance/",
-        note: "Guidance on dividing care responsibilities realistically across siblings.",
+        title: "Sharing Caregiving Responsibilities",
+        organization: "National Institute on Aging (NIA)",
+        url: "https://www.nia.nih.gov/health/caregiving/sharing-caregiving-responsibilities",
+        note: "How families can divide care, including the role of the person who lives closest.",
+      },
+      {
+        title: "Caregiving with Your Siblings",
+        organization: "Family Caregiver Alliance",
+        url: "https://www.caregiver.org/resource/caregiving-with-your-siblings/",
+        note: "Sibling roles, unequal effort and asking directly for specific help.",
       },
     ],
     relatedToolSlugs: [
@@ -305,7 +317,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "what-to-do-when-a-sibling-repeatedly-breaks-promises",
     title: "What to Do When a Sibling Repeatedly Breaks Promises",
     category: "Sibling Dynamics",
-    readingTimeMinutes: 7,
+    readingTimeMinutes: 2,
     publishedLabel: "Accountability & Boundaries",
     author: "Kinsembly Editorial",
     excerpt:
@@ -342,10 +354,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     sources: [
       {
-        title: "Caregiving & Sibling Conflict Guidance",
+        title: "Caregiving with Your Siblings",
         organization: "Family Caregiver Alliance",
-        url: "https://www.caregiver.org/",
-        note: "Educational resources on navigating sibling conflict and unrealistic family expectations.",
+        url: "https://www.caregiver.org/resource/caregiving-with-your-siblings/",
+        note: "Sibling roles, unequal effort and asking directly for specific help.",
+      },
+      {
+        title: "Holding a Family Meeting",
+        organization: "Family Caregiver Alliance",
+        url: "https://www.caregiver.org/resource/holding-family-meeting/",
+        note: "How to talk through care needs and write down who agreed to what.",
       },
     ],
     relatedToolSlugs: [
@@ -364,7 +382,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "why-a-family-group-chat-is-not-a-caregiving-plan",
     title: "Why a Family Group Chat Is Not a Caregiving Plan",
     category: "Communication & Requests",
-    readingTimeMinutes: 5,
+    readingTimeMinutes: 2,
     publishedLabel: "Coordination Systems",
     author: "Kinsembly Editorial",
     excerpt:
@@ -401,10 +419,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     sources: [
       {
-        title: "Coordinating Care Across Family Members",
+        title: "Sharing Caregiving Responsibilities",
         organization: "National Institute on Aging (NIA)",
-        url: "https://www.nia.nih.gov/health/caregiving",
-        note: "Recommendations for maintaining written care notes and shared schedules across helpers.",
+        url: "https://www.nia.nih.gov/health/caregiving/sharing-caregiving-responsibilities",
+        note: "How families can divide care, including the role of the person who lives closest.",
       },
     ],
     relatedToolSlugs: [
@@ -423,7 +441,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "setting-boundaries-while-caring-for-an-aging-parent",
     title: "Setting Boundaries While Caring for an Aging Parent",
     category: "Boundaries & Sustainability",
-    readingTimeMinutes: 7,
+    readingTimeMinutes: 2,
     publishedLabel: "Sustainability Guide",
     author: "Kinsembly Editorial",
     excerpt:
@@ -436,7 +454,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: "Why caregivers hesitate to set limits",
         paragraphs: [
           "Guilt often convinces primary caregivers that saying 'I cannot do that anymore' means letting their parent down. Yet operating indefinitely past your physical, emotional, and work capacity puts both you and your parent at risk.",
-          "Both the CDC and Family Caregiver Alliance highlight that sustained caregiver strain without respite or boundaries frequently leads to burnout and health setbacks for the caregiver.",
+          "The National Institute on Aging and Family Caregiver Alliance both describe the health risks of long-term caregiver strain and the value of taking breaks.",
         ],
       },
       {
@@ -462,13 +480,13 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         title: "Taking Care of YOU: Self-Care for Family Caregivers",
         organization: "Family Caregiver Alliance",
         url: "https://www.caregiver.org/resource/taking-care-you-self-care-family-caregivers/",
-        note: "Guidance on recognizing caregiver limits, setting boundaries, and arranging respite.",
+        note: "Caregiver stress, asking for help and taking breaks.",
       },
       {
-        title: "Caregiving Strain & Support Resources",
-        organization: "Centers for Disease Control and Prevention (CDC)",
-        url: "https://www.cdc.gov/caregiving/index.html",
-        note: "Public health information on caregiver health risks and sustainability.",
+        title: "Taking Care of Yourself: Tips for Caregivers",
+        organization: "National Institute on Aging (NIA)",
+        url: "https://www.nia.nih.gov/health/caregiving/taking-care-yourself-tips-caregivers",
+        note: "Warning signs of strain, health risks and ways to take a break.",
       },
     ],
     relatedToolSlugs: [
@@ -487,7 +505,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "how-long-distance-siblings-can-contribute-meaningfully",
     title: "How Long-Distance Siblings Can Contribute Meaningfully",
     category: "Sibling Dynamics",
-    readingTimeMinutes: 6,
+    readingTimeMinutes: 2,
     publishedLabel: "Long-Distance Care",
     author: "Kinsembly Editorial",
     excerpt:
@@ -499,7 +517,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: "Distance is a real constraint—not a total exemption",
         paragraphs: [
-          "Siblings who live hours away or in another time zone often genuinely cannot drop by on a Tuesday afternoon to fix a leaky faucet or drive to a lab test. Still, as the National Institute on Aging's handbook on long-distance caregiving highlights, substantial caregiving work happens by phone, online, and through planned visits.",
+          "Siblings who live hours away or in another time zone often genuinely cannot drop by on a Tuesday afternoon to fix a leaky faucet or drive to a lab test. Still, the National Institute on Aging's guidance on long-distance caregiving describes real ways to help from afar, including managing money, arranging in-home care and giving the primary caregiver a break.",
           "When remote relatives take full ownership of administrative and coordination work, it directly relieves the local caregiver's mental load.",
         ],
       },
@@ -525,10 +543,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     sources: [
       {
-        title: "Long-Distance Caregiving: Twenty Questions and Answers",
+        title: "Long-Distance Caregiving",
         organization: "National Institute on Aging (NIA)",
         url: "https://www.nia.nih.gov/health/caregiving/long-distance-caregiving",
-        note: "Practical guide to remote caregiving roles, financial organization, and sibling teamwork.",
+        note: "What family members who live farther away can take on.",
       },
     ],
     relatedToolSlugs: [

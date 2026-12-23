@@ -32,7 +32,7 @@ export function ProductsPage({ onPlaceholderCheckout }: ProductsPageProps) {
     <>
       <SeoHead
         title="Kinsembly Caregiving Kits & Planners | Products"
-        description="Explore Kinsembly digital workbooks, communication scripts, and family caregiving planning systems. Transparent status on Tier 1 deliverables and planned Tiers 2 and 3."
+        description="Workbooks and scripts for adult children caring for aging parents: see your caregiving load, ask siblings for specific help, and plan who owns what."
         path="/products"
       />
 
@@ -44,13 +44,13 @@ export function ProductsPage({ onPlaceholderCheckout }: ProductsPageProps) {
               KINSEMBLY DIGITAL PRODUCTS
             </p>
             <h1 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.12] tracking-tight text-[var(--color-navy)]">
-              Practical workbooks and scripts built for real family caregiving.
+              Workbooks for seeing the load, sharing it, and keeping it going.
             </h1>
             <p className="mt-4 max-w-[60ch] text-base leading-[1.68] text-[var(--color-ink-secondary)]">
-              Whether you need a structured way to map your load and prepare
-              calm requests on your own, or want to follow our upcoming
-              multi-sibling systems, every tier is scoped honestly with clear
-              file formats and development status.
+              If you are carrying most of your parent&apos;s care, start with
+              Tier 1. Tiers 2 and 3 are still in development and are planned for
+              dividing responsibilities with family and keeping that arrangement
+              working. The free tools need no purchase.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link

@@ -35,8 +35,8 @@ export function buildMeetingPlan(input: MeetingPlannerInput): GeneratedMeetingPl
   const total = Math.max(20, input.durationMinutes);
   const openMin = Math.max(5, Math.round(total * 0.15));
   const reviewMin = Math.max(5, Math.round(total * 0.25));
-  const solveMin = Math.max(10, Math.round(total * 0.45));
-  const closeMin = Math.max(5, total - openMin - reviewMin - solveMin);
+  const closeMin = Math.max(5, Math.round(total * 0.15));
+  const solveMin = total - openMin - reviewMin - closeMin;
 
   const concernsText =
     input.topConcerns.filter(Boolean).join("; ") || "Current weekly care load";

@@ -16,6 +16,7 @@ import { Breadcrumbs } from "../Breadcrumbs";
 import { SeoHead } from "../SeoHead";
 import { getArticleBySlug } from "../../data/blogArticles";
 import { PRICING_TIERS } from "../../data/landingContent";
+import { TOOL_GUIDES } from "../../data/toolGuides";
 import { TOOLS_REGISTRY, type ToolDefinition } from "../../data/toolsRegistry";
 import { Link } from "../../router/Router";
 import { copyToClipboard, downloadTextFile } from "../../tools/utils/exportUtils";
@@ -48,6 +49,7 @@ export function ToolShell({
     .map((slug) => TOOLS_REGISTRY.find((t) => t.slug === slug))
     .filter((t): t is ToolDefinition => Boolean(t));
 
+  const guide = TOOL_GUIDES[tool.slug];
   const relatedArticle = getArticleBySlug(tool.relatedArticleSlug);
   const recommendedTier = PRICING_TIERS.find((t) => t.id === tool.recommendedTierId);
 
@@ -176,6 +178,29 @@ export function ToolShell({
       {/* Main Interactive Tool Body */}
       <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-canvas)]">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+          {guide ? (
+            <div className="mb-8 no-print">
+              <dl className="grid gap-4 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-5 md:grid-cols-3">
+                {[
+                  { label: "Who it's for", text: guide.whoFor },
+                  { label: "What you'll need", text: guide.youNeed },
+                  { label: "What you'll get", text: guide.youGet },
+                ].map((row) => (
+                  <div key={row.label}>
+                    <dt className="text-xs font-semibold text-[var(--color-accent)]">{row.label}</dt>
+                    <dd className="mt-1 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
+                      {row.text}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-2 text-xs text-[var(--color-ink-muted)]">
+                Sample entries are filled in to show how this works. Replace them with your own
+                before you copy or share a result.
+              </p>
+            </div>
+          ) : null}
+
           {children}
 
           {/* Export & Print Bar */}
@@ -219,6 +244,27 @@ export function ToolShell({
                   <Printer className="h-4 w-4" aria-hidden="true" />
                   <span>Print</span>
                 </button>
+              </div>
+            </div>
+          ) : null}
+
+          {guide ? (
+            <div className="mt-8 grid gap-4 md:grid-cols-2 no-print">
+              <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-sage)]/55 p-5">
+                <h2 className="text-sm font-semibold text-[var(--color-navy)]">
+                  How to use your result
+                </h2>
+                <p className="mt-2 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
+                  {guide.useIt}
+                </p>
+              </div>
+              <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+                <h2 className="text-sm font-semibold text-[var(--color-navy)]">
+                  What this tool can&apos;t tell you
+                </h2>
+                <p className="mt-2 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
+                  {guide.cannot}
+                </p>
               </div>
             </div>
           ) : null}
@@ -294,7 +340,9 @@ export function ToolShell({
                 <div className="flex h-full flex-col justify-between rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-editorial">
                   <div>
                     <p className="text-xs font-semibold tracking-wider text-[var(--color-accent)] uppercase">
-                      WANT PRINTABLE WORKSHEETS &amp; SCRIPTS?
+                      {recommendedTier.isAvailableConcept
+                        ? "PRINTABLE WORKSHEETS & SCRIPTS"
+                        : "PLANNED, NOT YET AVAILABLE"}
                     </p>
                     <h2 className="mt-2 font-display text-xl font-medium text-[var(--color-navy)]">
                       {recommendedTier.name}

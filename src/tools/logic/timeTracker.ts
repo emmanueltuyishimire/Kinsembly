@@ -1,3 +1,4 @@
+import { localIsoDate } from "../utils/dates";
 export type TimeCategory =
   | "Direct Care & Meals"
   | "Appointments & Transport"
@@ -23,7 +24,7 @@ export interface TimeLogEntry {
   minutes: number;
 }
 
-const todayIso = () => new Date().toISOString().slice(0, 10);
+const todayIso = () => localIsoDate();
 
 export const DEFAULT_TIME_LOGS: TimeLogEntry[] = [
   {
@@ -87,7 +88,7 @@ function getWeekStart(dateStr: string): string {
   const day = d.getDay();
   const diff = d.getDate() - day + (day === 0 ? -6 : 1);
   const monday = new Date(d.setDate(diff));
-  return `Week of ${monday.toISOString().slice(0, 10)}`;
+  return `Week of ${localIsoDate(monday)}`;
 }
 
 export function computeTimeReport(entries: TimeLogEntry[]): TimeTrackerReport {

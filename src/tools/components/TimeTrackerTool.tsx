@@ -12,6 +12,7 @@ import {
   type TimeLogEntry,
 } from "../logic/timeTracker";
 import { useLocalStorageState } from "../utils/exportUtils";
+import { localIsoDate } from "../utils/dates";
 
 export function TimeTrackerTool() {
   const tool = getToolBySlug("caregiver-time-tracker")!;
@@ -20,7 +21,7 @@ export function TimeTrackerTool() {
     DEFAULT_TIME_LOGS
   );
 
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(() => localIsoDate());
   const [activity, setActivity] = useState("");
   const [category, setCategory] = useState<TimeCategory>("Phone Calls & Scheduling");
   const [minutes, setMinutes] = useState("30");
@@ -195,6 +196,11 @@ export function TimeTrackerTool() {
             <h2 className="font-display text-xl font-medium text-[var(--color-navy)]">
               Activity Log ({entries.length})
             </h2>
+            {entries.length === 0 ? (
+              <p className="mt-3 text-sm text-[var(--color-ink-secondary)]">
+                Nothing logged yet. Add the last caregiving thing you did, even a five-minute call.
+              </p>
+            ) : null}
             <ul className="mt-4 divide-y divide-[var(--color-border-subtle)]">
               {entries.map((entry) => (
                 <li key={entry.id} className="flex items-center justify-between gap-3 py-3">

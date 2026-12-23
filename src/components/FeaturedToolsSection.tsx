@@ -17,7 +17,7 @@ export function FeaturedToolsSection() {
               FREE INTERACTIVE TOOL LIBRARY
             </p>
             <h2 className="mt-3 font-display text-[clamp(1.85rem,3vw,2.6rem)] font-medium leading-[1.15] tracking-tight text-[var(--color-navy)]">
-              Start right now with free browser-based caregiving tools.
+              Start with the part that&apos;s weighing on you most.
             </h2>
             <p className="mt-4 max-w-[56ch] text-base leading-[1.68] text-[var(--color-ink-secondary)]">
               No account or signup required. Everything runs right in your

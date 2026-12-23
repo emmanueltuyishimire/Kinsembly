@@ -106,7 +106,12 @@ export function generateTaskAllocations(
       });
 
     const primary = eligible[0];
-    const backup = eligible[1] ?? helpers.find((h) => h.id !== primary?.id);
+    const backup =
+      eligible[1] ??
+      (task.requiresLocal ? undefined : helpers.find((h) => h.id !== primary?.id));
+    const hasCapacity = primary
+      ? (remainingHours.get(primary.id) ?? 0) >= task.hoursPerWeek
+      : false;
 
     if (primary) {
       remainingHours.set(
@@ -114,11 +119,6 @@ export function generateTaskAllocations(
         Math.max(0, (remainingHours.get(primary.id) ?? 0) - task.hoursPerWeek)
       );
     }
-
-    const hasCapacity = primary
-      ? (helpers.find((h) => h.id === primary.id)?.availableHoursPerWeek ?? 0) >=
-        task.hoursPerWeek
-      : false;
 
     return {
       taskId: task.id,
@@ -131,7 +131,7 @@ export function generateTaskAllocations(
         ? hasCapacity
           ? `Fits within ${primary.name}'s stated availability (${primary.isLocal ? "Local" : "Remote"}).`
           : `Proposed to ${primary.name}, though stated availability is tight—discuss adjustments.`
-        : "Requires local presence and no local family member has available capacity.",
+        : "Requires local presence and no local family member is listed.",
       requiresAgreement: true,
     };
   });

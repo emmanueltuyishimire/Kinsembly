@@ -162,6 +162,11 @@ export function BackupCarePlannerTool() {
         </button>
       </form>
 
+      {rows.length === 0 ? (
+        <p className="mt-6 text-sm text-[var(--color-ink-secondary)]">
+          No responsibilities yet. Add one you would worry about if you were unavailable.
+        </p>
+      ) : null}
       <div className="mt-6 overflow-x-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-editorial print-panel">
         <table className="w-full border-collapse text-left text-sm">
           <thead>

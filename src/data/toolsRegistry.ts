@@ -39,7 +39,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Workload Calculator",
     category: "Workload & Capacity",
     description:
-      "Add caregiving tasks, frequency, duration, and owners to calculate weekly and monthly hours, workload share, unassigned gaps, and top time categories.",
+      "See how much caregiving work you're handling, including the tasks your family may not realize you're managing.",
     seoTitle: "Family Care Workload Calculator | Free Tool | Kinsembly",
     seoDescription:
       "Calculate weekly and monthly family caregiving hours, see each family member's share, and identify invisible or unassigned tasks.",
@@ -62,10 +62,10 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Time Tracker",
     category: "Workload & Capacity",
     description:
-      "Log caregiving activities by date, duration, and category to see clear weekly and monthly time distribution reports.",
+      "Write down caregiving as it happens, so the calls and errands you forget by Friday still get counted.",
     seoTitle: "Caregiver Time Tracker | Free Tool | Kinsembly",
     seoDescription:
-      "Log daily caregiving activities and review weekly and monthly category breakdowns to see where your caregiving hours actually go.",
+      "Log caregiving activities and review category breakdowns and weekly totals to see where your caregiving hours actually go.",
     timeEstimate: "3–5 min",
     relatedToolSlugs: [
       "caregiver-workload-calculator",
@@ -84,7 +84,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Capacity Assessment",
     category: "Workload & Capacity",
     description:
-      "Compare your available hours and life commitments against caregiving demands to uncover capacity gaps and Keep, Share, Reduce, or Support options.",
+      "Check whether the care you are giving actually fits in your week alongside work, sleep and your own life.",
     seoTitle: "Caregiver Capacity Assessment | Free Tool | Kinsembly",
     seoDescription:
       "Compare your real weekly availability and personal responsibilities against caregiving hours to identify unsustainable gaps.",
@@ -107,7 +107,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Sibling Comparison",
     category: "Sibling Coordination",
     description:
-      "Compare family members side by side across tasks, weekly hours, financial contributions, availability, and unassigned responsibilities.",
+      "Compare how family members contribute through time, responsibilities, and agreed financial support, without assuming everyone has identical availability.",
     seoTitle: "Sibling Contribution Comparison Tool | Free Tool | Kinsembly",
     seoDescription:
       "Compare sibling caregiving tasks, time, availability, and financial contributions side by side without assuming identical roles are required.",
@@ -130,7 +130,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Task Assignment",
     category: "Sibling Coordination",
     description:
-      "Match unassigned caregiving tasks and deadlines with family members' availability, skills, and willingness to draft fair proposals for family agreement.",
+      "Turn tasks nobody owns into a first proposal of who could take each one, ready for your family to discuss.",
     seoTitle: "Caregiving Task Assignment Generator | Free Tool | Kinsembly",
     seoDescription:
       "Draft suggested caregiving task allocations, owners, deadlines, and backups based on each family member's availability and strengths.",
@@ -152,7 +152,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Meeting Planner",
     category: "Sibling Coordination",
     description:
-      "Turn meeting goals, concerns, and unresolved issues into a structured sibling meeting agenda, discussion prompts, and follow-up checklist.",
+      "Plan a family meeting that ends with names and dates instead of the same argument.",
     seoTitle: "Sibling Meeting Planner | Free Tool | Kinsembly",
     seoDescription:
       "Create a structured, calm family caregiving meeting agenda with clear discussion questions and a post-meeting follow-up checklist.",
@@ -174,7 +174,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Commitment Tracker",
     category: "Sibling Coordination",
     description:
-      "Track agreed tasks, owners, deadlines, statuses, and backup contacts to spot overdue items and generate calm follow-up messages.",
+      "Keep track of who agreed to do what, when it is due, and what still needs attention.",
     seoTitle: "Family Commitment Tracker | Free Tool | Kinsembly",
     seoDescription:
       "Track caregiving commitments across relatives, flag overdue tasks or missing owners, and copy calm follow-up messages.",
@@ -196,7 +196,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Ask for Help Generator",
     category: "Communication & Boundaries",
     description:
-      "Generate practical, specific requests for sibling help in warm, direct, or firm-but-respectful tones with instant copy and variations.",
+      "Turn a vague request for help into a specific, respectful request with a clear task and deadline.",
     seoTitle: "Ask Your Sibling for Help Generator | Free Tool | Kinsembly",
     seoDescription:
       "Draft specific, time-bound caregiving help messages for siblings in warm, direct, or firm-but-respectful tones.",
@@ -219,7 +219,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Boundary Builder",
     category: "Communication & Boundaries",
     description:
-      "Clarify what you can continue doing, what you cannot absorb, and what must change—then generate calm boundary statements and alternatives.",
+      "Put into words what you can keep doing, what you cannot take on, and what needs to happen instead.",
     seoTitle: "Caregiver Boundary Statement Builder | Free Tool | Kinsembly",
     seoDescription:
       "Create clear, respectful caregiver boundary statements defining what you can continue safely and practical alternatives to discuss.",
@@ -241,7 +241,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Conversation Script Builder",
     category: "Communication & Boundaries",
     description:
-      "Prepare a step-by-step outline for tough family talks—including openings, grounded concerns, clear requests, responses to pushback, and next steps.",
+      "Prepare for a hard talk with a sibling: how to open, what to ask, and what to say if they push back.",
     seoTitle: "Difficult Family Conversation Script Builder | Free Tool | Kinsembly",
     seoDescription:
       "Build a structured outline for difficult sibling caregiving conversations with calm openings, specific asks, and pushback responses.",
@@ -263,7 +263,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Respite Planner",
     category: "Continuity & Costs",
     description:
-      "Plan time off around essential care tasks, available helpers, and coverage gaps—ensuring safe parent coverage before stepping away.",
+      "Plan a break by checking who is covering each thing your parent needs while you are away.",
     seoTitle: "Caregiver Respite Planner | Free Tool | Kinsembly",
     seoDescription:
       "Plan a safe caregiver break by mapping essential parent care tasks, helper availability, and uncovered coverage gaps.",
@@ -286,7 +286,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Backup Care Planner",
     category: "Continuity & Costs",
     description:
-      "Map primary owners, backup contacts, availability windows, and uncovered tasks into a clear family contingency responsibility matrix.",
+      "Decide who steps in if you or another family member cannot do your part.",
     seoTitle: "Family Backup Care Planner | Free Tool | Kinsembly",
     seoDescription:
       "Create a family backup care matrix showing primary owners, backup contacts, availability, and uncovered caregiving risks.",
@@ -308,7 +308,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Schedule Builder",
     category: "Continuity & Costs",
     description:
-      "Organize recurring tasks, preferred days, availability, deadlines, and backups into a weekly care schedule while flagging scheduling conflicts.",
+      "Lay out the week's recurring care so you can see overloaded days, missing backups and who has what.",
     seoTitle: "Sustainable Caregiving Schedule Builder | Free Tool | Kinsembly",
     seoDescription:
       "Build a weekly family caregiving schedule with assigned owners, backup options, and automatic conflict detection.",
@@ -330,7 +330,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Expense Sharing Calculator",
     category: "Continuity & Costs",
     description:
-      "Track shared care expenses, contributors, agreed split percentages, and payments received to clarify informal agreed balances.",
+      "Keep a plain record of shared care costs and how they compare with the split your family agreed.",
     seoTitle: "Family Care Expense Sharing Calculator | Free Tool | Kinsembly",
     seoDescription:
       "Calculate total shared family care expenses, individual contributions, and outstanding informally agreed amounts.",
@@ -352,7 +352,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     shortTitle: "Responsibility Decision Tool",
     category: "Workload & Capacity",
     description:
-      "Evaluate whether a specific caregiving task should be kept, delegated, reduced, or supported through another arrangement—with safety checks.",
+      "Stuck on one task? Work out whether to keep it, hand it over, cut it back or arrange another way.",
     seoTitle: "Caregiving Responsibility Decision Tool | Free Tool | Kinsembly",
     seoDescription:
       "Decide whether to keep, delegate, reduce, or seek outside support for a caregiving responsibility without compromising essential safety.",

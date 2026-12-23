@@ -269,6 +269,11 @@ export function TaskAssignmentTool() {
             <h2 className="font-display text-xl font-medium text-[var(--color-navy)]">
               Suggested Task Allocations (Draft)
             </h2>
+            {allocations.length === 0 ? (
+              <p className="mt-3 text-sm text-[var(--color-ink-secondary)]">
+                Add a task that needs an owner to see a proposal.
+              </p>
+            ) : null}
             <div className="mt-4 space-y-4">
               {allocations.map((alloc) => (
                 <div
