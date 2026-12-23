@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowRight, CalendarDays, ClipboardList, FileText, MessageCircle, ShoppingBasket, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CalendarDays, FileText, MessageCircle, ShoppingBasket, CheckCircle2 } from "lucide-react";
 import { BuyButton } from "./components/BuyButton";
 import { FOUNDER_LINKEDIN, SUPPORT_EMAIL } from "./config/siteConfig";
 import { FAQ, OFFERS, PROBLEMS, SAMPLE_PAGES } from "./data/landingContent";
