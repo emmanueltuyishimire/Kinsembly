@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Replace ADD_YOUR_DOMAIN_HERE with your live domain before launch -->
-  <url>
-    <loc>https://ADD_YOUR_DOMAIN_HERE/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>

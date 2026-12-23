@@ -1,218 +1,135 @@
-import { useEffect, useState } from "react";
-import { AlertCircle } from "lucide-react";
-import {
-  FOUNDER_CONFIG,
-  POLICY_PLACEHOLDERS,
-  TIER_CHECKOUT_CONFIG,
-  type PolicyKey,
-  type TierId,
-} from "./config/siteConfig";
+import { useEffect } from "react";
+import { BuyButton } from "./components/BuyButton";
+import { FOUNDER_LINKEDIN, SUPPORT_EMAIL } from "./config/siteConfig";
+import { FAQ, OFFERS, PROBLEMS, SAMPLE_PAGES, STEPS } from "./data/landingContent";
 import { trackEvent } from "./utils/analytics";
-import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
-import { ProblemSection } from "./components/ProblemSection";
-import { HowItWorksSection } from "./components/HowItWorksSection";
-import { PricingSection } from "./components/PricingSection";
-import { IncludedSection } from "./components/IncludedSection";
-import {
-  PreviewSection,
-  WorkingSampleSheet,
-  type WorkingSamplePreview,
-} from "./components/PreviewSection";
-import { EmailCaptureSection } from "./components/EmailCaptureSection";
-import { TrustSection } from "./components/TrustSection";
-import { FaqSection } from "./components/FaqSection";
-import { FinalCtaSection } from "./components/FinalCtaSection";
-import { Footer } from "./components/Footer";
-import { FounderLinkedInLink, SocialLinks } from "./components/SocialLinks";
-import { StickyMobileCta } from "./components/StickyMobileCta";
-import { Modal } from "./components/Modal";
+
+const wrap = "mx-auto max-w-5xl px-4 sm:px-6";
+const h2 = "text-3xl font-medium leading-tight text-[var(--color-navy)]";
 
 export default function App() {
-  const [checkoutNoticeTier, setCheckoutNoticeTier] = useState<TierId | null>(
-    null
-  );
-  const [activeSample, setActiveSample] = useState<WorkingSamplePreview | null>(
-    null
-  );
-  const [activePolicyKey, setActivePolicyKey] = useState<PolicyKey | null>(null);
-
   useEffect(() => {
-    trackEvent("landing_page_view", { destination: window.location.pathname });
+    trackEvent("landing_page_view");
   }, []);
-
-  const openCheckoutNotice = (tier: TierId) => setCheckoutNoticeTier(tier);
-  const activeCheckoutConfig = checkoutNoticeTier
-    ? TIER_CHECKOUT_CONFIG[checkoutNoticeTier]
-    : null;
-  const activePolicy = activePolicyKey
-    ? POLICY_PLACEHOLDERS[activePolicyKey]
-    : null;
 
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink)]">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--color-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-      >
-        Skip to main content
-      </a>
+      <header className={`${wrap} flex items-center justify-between py-4`}>
+        <span className="font-display text-lg tracking-[0.12em]">KINSEMBLY</span>
+        <a href="#pricing" className="rounded-md px-3 py-2 text-sm font-semibold text-[var(--color-accent)] underline underline-offset-4">
+          See prices
+        </a>
+      </header>
 
-      <Navbar />
-
-      <main id="main-content">
-        <Hero />
-        <ProblemSection />
-        <HowItWorksSection />
-        <PricingSection
-          onPlaceholderCheckout={openCheckoutNotice}
-          onOpenRefund={() => setActivePolicyKey("refund")}
-        />
-        <IncludedSection />
-        <PreviewSection onSelectSample={setActiveSample} />
-        <EmailCaptureSection
-          onOpenPrivacy={() => setActivePolicyKey("privacy")}
-        />
-        <TrustSection />
-        <FaqSection />
-        <FinalCtaSection />
-      </main>
-
-      <Footer onOpenPolicy={setActivePolicyKey} />
-      <StickyMobileCta />
-
-      {/* Polar Checkout Placeholder Notice Modal */}
-      <Modal
-        isOpen={Boolean(activeCheckoutConfig)}
-        onClose={() => setCheckoutNoticeTier(null)}
-        title="Checkout Not Yet Configured"
-        subtitle={
-          activeCheckoutConfig
-            ? `Tier ${activeCheckoutConfig.tier} · ${activeCheckoutConfig.name} · ${activeCheckoutConfig.priceWithCurrency}`
-            : undefined
-        }
-      >
-        {activeCheckoutConfig ? (
-          <>
-            <div className="flex items-start gap-3 rounded-md border border-[var(--color-warn-border)] bg-[var(--color-warn-bg)] p-4 text-sm leading-relaxed text-[var(--color-warn-ink)]">
-              <AlertCircle
-                className="mt-0.5 h-5 w-5 shrink-0"
-                aria-hidden="true"
-              />
-              <p>
-                This is a development placeholder for Tier{" "}
-                {activeCheckoutConfig.tier}. No payment has been processed and
-                no order has been placed.
-              </p>
-            </div>
-
-            <div className="mt-5 space-y-3 text-sm leading-[1.65] text-[var(--color-ink-secondary)]">
-              <p>
-                Update the centralized checkout URL constant for this tier in{" "}
-                <code className="rounded bg-[var(--color-surface-muted)] px-1.5 py-0.5 text-xs font-medium text-[var(--color-navy)]">
-                  src/config/siteConfig.ts
-                </code>
-                :
-              </p>
-              <pre className="overflow-x-auto rounded-md border border-[var(--color-border)] bg-[var(--color-canvas)] p-3.5 text-xs text-[var(--color-navy)]">
-                {`export const ${activeCheckoutConfig.constantName} = "${activeCheckoutConfig.url}";`}
-              </pre>
-              <p>
-                Each product tier uses its own separate Polar checkout URL so
-                buyers are always routed to the exact tier they selected. No
-                payment details are collected on this website.
-              </p>
-            </div>
-
-            <div className="mt-6 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setCheckoutNoticeTier(null)}
-                className="min-h-[44px] rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] cursor-pointer"
-              >
-                Close Notice
-              </button>
-            </div>
-          </>
-        ) : null}
-      </Modal>
-
-      {/* Working Document Sample Lightbox Modal */}
-      <Modal
-        isOpen={Boolean(activeSample)}
-        onClose={() => setActiveSample(null)}
-        title={activeSample?.title ?? ""}
-        subtitle={activeSample?.tag}
-        maxWidthClass="max-w-2xl"
-      >
-        {activeSample ? (
+      <main>
+        <section className={`${wrap} grid items-center gap-10 py-10 md:grid-cols-2 md:py-16`}>
           <div>
-            <div className="overflow-hidden rounded-lg border border-[var(--color-border)]">
-              <WorkingSampleSheet id={activeSample.id} enlarged />
+            <p className="text-sm font-semibold text-[var(--color-accent)]">For adult children caring for an aging parent</p>
+            <h1 className="mt-3 text-4xl font-medium leading-[1.1] text-[var(--color-navy)] sm:text-5xl">
+              You&apos;re doing most of it. Start by seeing all of it.
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-secondary)]">
+              A workbook and ready-to-send scripts to list what you carry, ask your siblings for specific
+              things, and hold your limits, whatever they answer.
+            </p>
+            <div className="mt-7">
+              <BuyButton tier={1} label="Get the Starter Kit for $29.99" />
             </div>
-            <p className="mt-4 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
-              {activeSample.caption}
+            <p className="mt-3 text-sm text-[var(--color-ink-muted)]">
+              One-time purchase. 38-page PDF workbook and 28 scripts in Word.
             </p>
           </div>
-        ) : null}
-      </Modal>
+          <img
+            src="/preview/page-1.jpg"
+            alt="Cover of the Caregiver Relief Starter Kit workbook"
+            width={850}
+            height={1100}
+            className="mx-auto w-full max-w-[340px] rounded-md border border-[var(--color-border)] shadow-editorial"
+          />
+        </section>
 
-      {/* Legal & Policy Placeholder Modal */}
-      <Modal
-        isOpen={Boolean(activePolicy)}
-        onClose={() => setActivePolicyKey(null)}
-        title={activePolicy?.title ?? ""}
-        subtitle={activePolicy?.summary}
-      >
-        {activePolicy ? (
-          <div className="space-y-5">
-            {activePolicy.sections.map((section) => (
-              <div key={section.heading}>
-                <h3 className="text-base font-semibold text-[var(--color-navy)]">
-                  {section.heading}
-                </h3>
-                <p className="mt-1.5 text-sm leading-[1.65] text-[var(--color-ink-secondary)]">
-                  {section.body}
-                </p>
-              </div>
+        <section className="bg-[var(--color-surface-sage)] py-14">
+          <div className={wrap}>
+            <h2 className={h2}>If this sounds like your week</h2>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {PROBLEMS.map((item) => (
+                <li key={item} className="rounded-md bg-[var(--color-surface)] p-5 text-lg leading-snug">{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className={`${wrap} py-14`}>
+          <h2 className={h2}>What the Starter Kit helps you do</h2>
+          <ol className="mt-6 grid gap-5 sm:grid-cols-2 md:grid-cols-4">
+            {STEPS.map((step, i) => (
+              <li key={step.name} className="border-t-2 border-[var(--color-accent)] pt-3">
+                <h3 className="text-xl font-medium">{i + 1}. {step.name}</h3>
+                <p className="mt-2 leading-relaxed text-[var(--color-ink-secondary)]">{step.text}</p>
+              </li>
             ))}
-            {activePolicy.key === "contact" ? (
-              <div className="space-y-4 border-t border-[var(--color-border-subtle)] pt-4">
-                <div>
-                  <h3 className="text-base font-semibold text-[var(--color-navy)]">
-                    Founder
-                  </h3>
-                  <p className="mt-1 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
-                    Connect with the person behind Kinsembly on LinkedIn.
-                  </p>
-                  <FounderLinkedInLink
-                    name={FOUNDER_CONFIG.name}
-                    role={FOUNDER_CONFIG.role}
-                    url={FOUNDER_CONFIG.linkedInUrl}
-                    className="mt-2 min-h-[36px]"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-base font-semibold text-[var(--color-navy)]">
-                    Connect With Kinsembly
-                  </h3>
-                  <p className="mt-1 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
-                    Follow Kinsembly on our official social media channels.
-                  </p>
-                  <SocialLinks showLabels className="mt-3" />
-                </div>
-              </div>
-            ) : null}
-            <div className="border-t border-[var(--color-border-subtle)] pt-4 text-xs text-[var(--color-ink-muted)]">
-              Edit policy content in{" "}
-              <code className="rounded bg-[var(--color-surface-muted)] px-1.5 py-0.5 text-[var(--color-navy)]">
-                src/config/siteConfig.ts
-              </code>{" "}
-              before launching publicly.
+          </ol>
+          <h3 className="mt-12 text-xl font-medium">Real pages from the workbook</h3>
+          <p className="mt-1 text-sm text-[var(--color-ink-muted)]">Dana, shown in the examples, is a made-up caregiver.</p>
+          <div className="mt-5 grid gap-5 sm:grid-cols-3">
+            {SAMPLE_PAGES.map((page) => (
+              <figure key={page.src}>
+                <a href={page.src} target="_blank" rel="noreferrer">
+                  <img src={page.src} alt={page.caption} width={850} height={1100} loading="lazy" className="w-full rounded-md border border-[var(--color-border)] bg-white" />
+                </a>
+                <figcaption className="mt-2 text-sm text-[var(--color-ink-secondary)]">{page.caption}. Tap to enlarge.</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section id="pricing" className="bg-[var(--color-surface-cream)] py-14">
+          <div className={wrap}>
+            <h2 className={h2}>Choose your starting point</h2>
+            <p className="mt-2 text-[var(--color-ink-secondary)]">Not sure? Start with the Starter Kit. It needs nobody else.</p>
+            <div className="mt-7 grid gap-5 md:grid-cols-3">
+              {OFFERS.map((offer) => (
+                <article key={offer.tier} className={`flex flex-col rounded-lg bg-[var(--color-surface)] p-6 ${offer.tier === 1 ? "border-2 border-[var(--color-accent)]" : "border border-[var(--color-border)]"}`}>
+                  <h3 className="text-xl font-medium leading-snug">{offer.name}</h3>
+                  <p className="mt-3 text-3xl font-semibold tabular-nums">{offer.price}</p>
+                  <p className="mt-2 text-sm font-medium text-[var(--color-accent)]">{offer.forWhom}</p>
+                  <ul className="mt-4 mb-6 flex-1 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+                    {offer.includes.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  <BuyButton tier={offer.tier} label={`Buy for ${offer.price}`} secondary={offer.tier !== 1} />
+                </article>
+              ))}
             </div>
           </div>
-        ) : null}
-      </Modal>
+        </section>
+
+        <section className={`${wrap} py-14`}>
+          <h2 className={h2}>Before you buy</h2>
+          <div className="mt-5 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            {FAQ.map((item) => (
+              <details key={item.q} className="py-4">
+                <summary className="cursor-pointer text-lg font-medium">{item.q}</summary>
+                <p className="mt-2 leading-relaxed text-[var(--color-ink-secondary)]">{item.a}</p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <p className="mb-4 text-xl">Care works better together. Start with what you can do on your own.</p>
+            <BuyButton tier={1} label="Get the Starter Kit for $29.99" />
+          </div>
+        </section>
+      </main>
+
+      <footer className={`${wrap} border-t border-[var(--color-border)] py-8 text-sm text-[var(--color-ink-muted)]`}>
+        <p>
+          Kinsembly is an independent educational publishing brand. It does not provide medical, legal, financial,
+          tax, insurance or Medicare advice.
+        </p>
+        <p className="mt-2">
+          © {new Date().getFullYear()} Kinsembly. <a className="underline" href={FOUNDER_LINKEDIN}>Founder: Emmanuel Tuyishimire</a>
+          {SUPPORT_EMAIL && <> · <a className="underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></>}
+        </p>
+      </footer>
     </div>
   );
 }
