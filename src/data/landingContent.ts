@@ -97,5 +97,5 @@ export const FAQ = [
     q: "I live outside the United States.",
     a: "The worksheets and scripts can be used anywhere, but the outside-help and safety resources listed in them are for the United States.",
   },
-  { q: "What is the refund policy?", a: "You can request a refund within 10 days of purchase. Approval is not automatic. The full refund policy is at the bottom of this page." },
+  { q: "What is the refund policy?", a: "You can request a refund within 10 days of purchase. Approval is not automatic. The full refund policy is further down this page." },
 ];
