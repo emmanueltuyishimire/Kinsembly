@@ -119,7 +119,7 @@ export default function App() {
                     <p className="mt-3 rounded-md bg-[var(--color-surface-sage)] p-3 text-sm font-semibold leading-relaxed text-[var(--color-accent)]">{promise}</p>
                     <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-secondary)]">{offer.forWhom}</p>
                     <ul className="my-5 flex-1 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--color-ink-secondary)]">{offer.includes.map((item) => <li key={item}>{item}</li>)}</ul>
-                    <BuyButton tier={offer.tier} label={`Get it for ${offer.price}`} secondary={offer.tier !== 1} />
+                    <BuyButton tier={offer.tier} label={`Get it for ${offer.price}`} secondary={offer.tier !== 2} />
                     <p className="mt-3 text-center text-xs text-[var(--color-ink-muted)]">One-time payment · Digital files · No subscription</p>
                   </div>
                 </article>;
