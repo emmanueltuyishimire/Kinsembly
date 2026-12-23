@@ -25,6 +25,7 @@ export interface Offer {
   tier: TierId;
   name: string;
   price: string;
+  situation: string;
   forWhom: string;
   includes: string[];
 }
@@ -34,6 +35,7 @@ export const OFFERS: Offer[] = [
     tier: 1,
     name: "Caregiver Relief Starter Kit",
     price: "$29.99",
+    situation: "I'm doing it mostly alone",
     forWhom: "Start here if you are carrying most of it.",
     includes: [
       "38-page printable, fillable PDF workbook",
@@ -46,6 +48,7 @@ export const OFFERS: Offer[] = [
     tier: 2,
     name: "Family Responsibility Coordination System",
     price: "$49.99",
+    situation: "Family will help, if we divide it",
     forWhom: "When at least one relative will share the work.",
     includes: [
       "Everything in the Starter Kit",
@@ -58,6 +61,7 @@ export const OFFERS: Offer[] = [
     tier: 3,
     name: "Complete Family Care Coordination System",
     price: "$99.99",
+    situation: "We share it, but it keeps slipping",
     forWhom: "When you need the arrangement to keep running.",
     includes: [
       "Everything in the Coordination System",

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { BuyButton } from "./components/BuyButton";
-import { FOUNDER_LINKEDIN, SUPPORT_EMAIL } from "./config/siteConfig";
+import { CHECKOUT_URLS, FOUNDER_LINKEDIN, SUPPORT_EMAIL, isCheckoutReady } from "./config/siteConfig";
 import { FAQ, OFFERS, PROBLEMS, SAMPLE_PAGES, STEPS } from "./data/landingContent";
 import { trackEvent } from "./utils/analytics";
 
@@ -22,30 +22,42 @@ export default function App() {
       </header>
 
       <main>
-        <section className={`${wrap} grid items-center gap-10 py-10 md:grid-cols-2 md:py-16`}>
-          <div>
-            <p className="text-sm font-semibold text-[var(--color-accent)]">For adult children caring for an aging parent</p>
-            <h1 className="mt-3 text-4xl font-medium leading-[1.1] text-[var(--color-navy)] sm:text-5xl">
-              You&apos;re doing most of it. Start by seeing all of it.
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-secondary)]">
-              A workbook and ready-to-send scripts to list what you carry, ask your siblings for specific
-              things, and hold your limits, whatever they answer.
-            </p>
-            <div className="mt-7">
-              <BuyButton tier={1} label="Get the Starter Kit for $29.99" />
-            </div>
-            <p className="mt-3 text-sm text-[var(--color-ink-muted)]">
-              One-time purchase. 38-page PDF workbook and 28 scripts in Word.
-            </p>
-          </div>
-          <img
-            src="/preview/page-1.jpg"
-            alt="Cover of the Caregiver Relief Starter Kit workbook"
-            width={850}
-            height={1100}
-            className="mx-auto w-full max-w-[340px] rounded-md border border-[var(--color-border)] shadow-editorial"
-          />
+        <section className={`${wrap} max-w-3xl pb-10 pt-3 md:pt-8`}>
+          <p className="text-sm font-semibold text-[var(--color-accent)]">For adult children caring for an aging parent</p>
+          <h1 className="mt-2 text-3xl font-medium leading-[1.1] text-[var(--color-navy)] sm:text-5xl">
+            Carrying most of your parent&apos;s care?
+          </h1>
+          <p className="mt-3 text-base text-[var(--color-ink-secondary)] sm:text-lg">
+            Downloadable workbooks and scripts to share the load with family. Pick what sounds like you:
+          </p>
+          <ul className="mt-5 space-y-3">
+            {OFFERS.map((offer) => {
+              const ready = isCheckoutReady(offer.tier);
+              const first = offer.tier === 1;
+              return (
+                <li key={offer.tier}>
+                  <a
+                    href={ready ? CHECKOUT_URLS[offer.tier] : `#plan-${offer.tier}`}
+                    onClick={() => trackEvent(ready ? "tier_checkout_click" : "hero_cta_click", { tier: offer.tier, label: "hero" })}
+                    className={`block rounded-lg bg-[var(--color-surface)] p-4 hover:bg-[var(--color-surface-sage)] ${first ? "border-2 border-[var(--color-accent)]" : "border border-[var(--color-border)]"}`}
+                  >
+                    {first && <span className="text-xs font-semibold text-[var(--color-accent)]">Not sure? Start here</span>}
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="text-base font-semibold leading-snug text-[var(--color-navy)] sm:text-lg">{offer.situation}</span>
+                      <span className="text-lg font-semibold tabular-nums">{offer.price}</span>
+                    </span>
+                    <span className="mt-1 flex items-end justify-between gap-3 text-sm text-[var(--color-ink-secondary)]">
+                      <span>{offer.name}</span>
+                      <span className="shrink-0 font-semibold text-[var(--color-accent)]">{ready ? "Buy →" : "Details ↓"}</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-3 text-sm text-[var(--color-ink-muted)]">
+            One-time purchase. Each larger option includes the smaller ones.
+          </p>
         </section>
 
         <section className="bg-[var(--color-surface-sage)] py-14">
@@ -89,7 +101,7 @@ export default function App() {
             <p className="mt-2 text-[var(--color-ink-secondary)]">Not sure? Start with the Starter Kit. It needs nobody else.</p>
             <div className="mt-7 grid gap-5 md:grid-cols-3">
               {OFFERS.map((offer) => (
-                <article key={offer.tier} className={`flex flex-col rounded-lg bg-[var(--color-surface)] p-6 ${offer.tier === 1 ? "border-2 border-[var(--color-accent)]" : "border border-[var(--color-border)]"}`}>
+                <article key={offer.tier} id={`plan-${offer.tier}`} className={`scroll-mt-4 flex flex-col rounded-lg bg-[var(--color-surface)] p-6 ${offer.tier === 1 ? "border-2 border-[var(--color-accent)]" : "border border-[var(--color-border)]"}`}>
                   <h3 className="text-xl font-medium leading-snug">{offer.name}</h3>
                   <p className="mt-3 text-3xl font-semibold tabular-nums">{offer.price}</p>
                   <p className="mt-2 text-sm font-medium text-[var(--color-accent)]">{offer.forWhom}</p>
