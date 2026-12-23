@@ -10,11 +10,11 @@ export function ProblemSection() {
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.12em] text-[var(--color-brass)] uppercase">
-            RECOGNITION OF THE WORKLOAD
+          <p className="text-xs font-semibold tracking-[0.12em] text-[var(--color-brass)]">
+            WHEN SUPPORT IS UNEVEN
           </p>
           <h2 className="mt-3 font-display text-[clamp(1.85rem,3vw,2.6rem)] font-medium leading-[1.15] tracking-tight text-[var(--color-navy)]">
-            Does this sound familiar?
+            Are you the one holding everything together?
           </h2>
           <p className="mt-4 max-w-[54ch] text-base leading-[1.68] text-[var(--color-ink-secondary)]">
             When one adult child absorbs almost every call, errand, and
@@ -57,7 +57,7 @@ export function ProblemSection() {
               />
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-7 lg:p-10">
-              <p className="text-xs font-semibold tracking-[0.12em] text-[var(--color-accent)] uppercase">
+              <p className="text-xs font-semibold tracking-[0.12em] text-[var(--color-accent)]">
                 BEYOND PHYSICAL CARE
               </p>
               <h3 className="mt-2 font-display text-xl font-medium leading-snug text-[var(--color-navy)] sm:text-2xl">

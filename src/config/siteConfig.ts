@@ -43,9 +43,9 @@ export const TIER_CHECKOUT_CONFIG: Record<TierId, TierCheckoutConfig> = {
     tier: 3,
     constantName: "POLAR_TIER_3_CHECKOUT_URL",
     url: POLAR_TIER_3_CHECKOUT_URL,
-    name: "Complete Family Care System",
-    priceDisplay: "$99.99",
-    priceWithCurrency: "$99.99 USD (provisional)",
+    name: "Complete Family Care Coordination System",
+    priceDisplay: "$100.00",
+    priceWithCurrency: "$100.00 USD",
   },
 };
 

@@ -1,4 +1,4 @@
-import { ArrowRight, Check, CircleDashed, Clock, Minus } from "lucide-react";
+import { Check, CircleDashed, Clock, Minus } from "lucide-react";
 import {
   isTierCheckoutConfigured,
   type TierId,
@@ -9,14 +9,13 @@ import {
   PRICING_TIERS,
   type ComparisonStatus,
 } from "../data/landingContent";
-import { Link } from "../router/Router";
 import { CheckoutButton } from "./CheckoutButton";
 import { SafeImage } from "./SafeImage";
 import { trackEvent } from "../utils/analytics";
 
 interface PricingSectionProps {
   onPlaceholderCheckout: (tier: TierId) => void;
-  onOpenRefund?: () => void;
+  onOpenRefund: () => void;
 }
 
 function StatusCell({
@@ -203,9 +202,9 @@ export function PricingSection({
                     </ul>
                   </div>
 
-                  <div className="mt-7 pt-1 space-y-2.5">
+                  <div className="mt-7 pt-1">
                     <p
-                      className={`text-center text-[11px] font-medium ${
+                      className={`mb-2 text-center text-[11px] font-medium ${
                         tier.isAvailableConcept
                           ? "text-[var(--color-accent)]"
                           : "text-[var(--color-warn-ink)]"
@@ -213,33 +212,15 @@ export function PricingSection({
                     >
                       {tier.availabilityLabel}
                     </p>
-                    {tier.isAvailableConcept ? (
-                      <CheckoutButton
-                        tier={tier.id}
-                        label={tier.ctaLabel}
-                        onPlaceholderClick={onPlaceholderCheckout}
-                        variant="primary"
-                        allowWrap
-                        className="w-full"
-                      />
-                    ) : (
-                      <Link
-                        to={`/products/${tier.slug}`}
-                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-3 text-sm font-semibold text-[var(--color-navy)] transition-colors duration-150 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]/50"
-                      >
-                        <span>{tier.ctaLabel}</span>
-                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      </Link>
-                    )}
-                    <div className="text-center">
-                      <Link
-                        to={`/products/${tier.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-ink-secondary)] underline underline-offset-2 hover:text-[var(--color-navy)]"
-                      >
-                        View product details &amp; included files
-                      </Link>
-                    </div>
-                    <p className="pt-1 text-xs leading-relaxed text-[var(--color-ink-muted)]">
+                    <CheckoutButton
+                      tier={tier.id}
+                      label={tier.ctaLabel}
+                      onPlaceholderClick={onPlaceholderCheckout}
+                      variant={isPopular ? "primary" : "secondary"}
+                      allowWrap
+                      className="w-full"
+                    />
+                    <p className="mt-3 text-xs leading-relaxed text-[var(--color-ink-muted)]">
                       {tier.footnote}
                     </p>
                   </div>
@@ -266,26 +247,17 @@ export function PricingSection({
             Tier 2 and Tier 3 represent product concepts currently in
             development; final contents are still being refined.{" "}
             {anyUnconfigured
-              ? "Unconfigured Polar checkout links display a setup notice rather than collecting payment. Purchase buttons are withheld on planned Tiers 2 and 3 until deliverables are finalized."
-              : "Tier 1 opens its dedicated Polar checkout page. Purchase buttons are withheld on planned Tiers 2 and 3 until deliverables are finalized."}{" "}
+              ? "Unconfigured Polar checkout links display a setup notice rather than collecting payment."
+              : "Each button opens its dedicated Polar checkout page."}{" "}
             See our{" "}
-            {onOpenRefund ? (
-              <button
-                type="button"
-                onClick={onOpenRefund}
-                className="font-medium text-[var(--color-navy)] underline underline-offset-2 hover:text-[var(--color-accent)] cursor-pointer"
-              >
-                Refund Policy
-              </button>
-            ) : (
-              <Link
-                to="/terms#refund-policy"
-                className="font-medium text-[var(--color-navy)] underline underline-offset-2 hover:text-[var(--color-accent)]"
-              >
-                Terms &amp; Refund Policy
-              </Link>
-            )}{" "}
-            for digital purchase terms.
+            <button
+              type="button"
+              onClick={onOpenRefund}
+              className="font-medium text-[var(--color-navy)] underline underline-offset-2 hover:text-[var(--color-accent)] cursor-pointer"
+            >
+              Refund Policy
+            </button>{" "}
+            (placeholder) for digital purchase terms.
           </p>
         </div>
 
@@ -346,7 +318,7 @@ export function PricingSection({
                   >
                     <span className="block">Complete System</span>
                     <span className="mt-0.5 block text-xs font-medium text-[var(--color-ink-muted)] tabular-nums">
-                      Tier 3 · $99.99 USD (Provisional)
+                      Tier 3 · $100.00 USD
                     </span>
                   </th>
                 </tr>
@@ -420,7 +392,7 @@ export function PricingSection({
                     </dd>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <dt className="text-[var(--color-ink-muted)]">Tier 3 ($99.99 provisional)</dt>
+                    <dt className="text-[var(--color-ink-muted)]">Tier 3 ($100)</dt>
                     <dd className="text-right font-medium text-[var(--color-navy)]">
                       {row.tier3}
                     </dd>
@@ -456,7 +428,7 @@ export function PricingSection({
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <dt className="text-xs font-medium text-[var(--color-ink-muted)] tabular-nums">
-                      Tier 3 ($99.99)
+                      Tier 3 ($100.00)
                     </dt>
                     <dd className="shrink-0">
                       <StatusCell status={row.tier3} compact />

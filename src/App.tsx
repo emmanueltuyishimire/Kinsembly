@@ -1,123 +1,56 @@
-import { useState } from "react";
-import { AlertCircle, ArrowLeft } from "lucide-react";
-import { TIER_CHECKOUT_CONFIG, type TierId } from "./config/siteConfig";
-import { Footer } from "./components/Footer";
-import { Modal } from "./components/Modal";
-import { Navbar } from "./components/Navbar";
-import { SeoHead } from "./components/SeoHead";
-import { StickyMobileCta } from "./components/StickyMobileCta";
-import { AboutPage } from "./pages/AboutPage";
-import { BlogArticlePage } from "./pages/BlogArticlePage";
-import { BlogIndexPage } from "./pages/BlogIndexPage";
-import { ContactPage } from "./pages/ContactPage";
-import { FaqPage } from "./pages/FaqPage";
-import { HomePage } from "./pages/HomePage";
+import { useEffect, useState } from "react";
+import { AlertCircle } from "lucide-react";
 import {
-  DisclaimerPage,
-  PrivacyPolicyPage,
-  TermsPage,
-} from "./pages/LegalPages";
-import { ProductDetailPage } from "./pages/ProductDetailPage";
-import { ProductsPage } from "./pages/ProductsPage";
-import { ResourcesPage } from "./pages/ResourcesPage";
-import { ToolDetailPage } from "./pages/ToolDetailPage";
-import { ToolsDirectoryPage } from "./pages/ToolsDirectoryPage";
-import { Link, RouterProvider, useRouter } from "./router/Router";
+  FOUNDER_CONFIG,
+  POLICY_PLACEHOLDERS,
+  TIER_CHECKOUT_CONFIG,
+  type PolicyKey,
+  type TierId,
+} from "./config/siteConfig";
+import { trackEvent } from "./utils/analytics";
+import { Navbar } from "./components/Navbar";
+import { Hero } from "./components/Hero";
+import { ProblemSection } from "./components/ProblemSection";
+import { HowItWorksSection } from "./components/HowItWorksSection";
+import { PricingSection } from "./components/PricingSection";
+import { IncludedSection } from "./components/IncludedSection";
+import {
+  PreviewSection,
+  WorkingSampleSheet,
+  type WorkingSamplePreview,
+} from "./components/PreviewSection";
+import { EmailCaptureSection } from "./components/EmailCaptureSection";
+import { TrustSection } from "./components/TrustSection";
+import { FaqSection } from "./components/FaqSection";
+import { FinalCtaSection } from "./components/FinalCtaSection";
+import { Footer } from "./components/Footer";
+import { FounderLinkedInLink, SocialLinks } from "./components/SocialLinks";
+import { StickyMobileCta } from "./components/StickyMobileCta";
+import { Modal } from "./components/Modal";
 
-function NotFoundView({ path }: { path: string }) {
-  return (
-    <>
-      <SeoHead
-        title="Page Not Found | Kinsembly"
-        description="The requested Kinsembly page could not be found."
-        path={path}
-        noIndex
-      />
-      <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
-      <p className="text-xs font-semibold tracking-wider text-[var(--color-accent)] uppercase">
-        404 · PAGE NOT FOUND
-      </p>
-      <h1 className="mt-2 font-display text-3xl font-medium text-[var(--color-navy)]">
-        We couldn&apos;t find that page.
-      </h1>
-      <p className="mt-3 text-base text-[var(--color-ink-secondary)]">
-        Try exploring our free caregiving tools, reading our guides, or returning
-        to the Kinsembly homepage.
-      </p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Link
-          to="/"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Return Home</span>
-        </Link>
-        <Link
-          to="/tools"
-          className="inline-flex min-h-[44px] items-center rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--color-navy)]"
-        >
-          Explore Free Tools
-        </Link>
-      </div>
-    </section>
-    </>
-  );
-}
-
-function AppShell() {
-  const { pathname } = useRouter();
+export default function App() {
   const [checkoutNoticeTier, setCheckoutNoticeTier] = useState<TierId | null>(
     null
   );
+  const [activeSample, setActiveSample] = useState<WorkingSamplePreview | null>(
+    null
+  );
+  const [activePolicyKey, setActivePolicyKey] = useState<PolicyKey | null>(null);
+
+  useEffect(() => {
+    trackEvent("landing_page_view", { destination: window.location.pathname });
+  }, []);
 
   const openCheckoutNotice = (tier: TierId) => setCheckoutNoticeTier(tier);
   const activeCheckoutConfig = checkoutNoticeTier
     ? TIER_CHECKOUT_CONFIG[checkoutNoticeTier]
     : null;
-
-  const renderPage = () => {
-    if (pathname === "/") {
-      return <HomePage onPlaceholderCheckout={openCheckoutNotice} />;
-    }
-    if (pathname === "/tools") {
-      return <ToolsDirectoryPage />;
-    }
-    if (pathname.startsWith("/tools/")) {
-      const slug = pathname.slice("/tools/".length);
-      return <ToolDetailPage slug={slug} />;
-    }
-    if (pathname === "/blog") {
-      return <BlogIndexPage />;
-    }
-    if (pathname.startsWith("/blog/")) {
-      const slug = pathname.slice("/blog/".length);
-      return <BlogArticlePage slug={slug} />;
-    }
-    if (pathname === "/products") {
-      return <ProductsPage onPlaceholderCheckout={openCheckoutNotice} />;
-    }
-    if (pathname.startsWith("/products/")) {
-      const slug = pathname.slice("/products/".length);
-      return (
-        <ProductDetailPage
-          slug={slug}
-          onPlaceholderCheckout={openCheckoutNotice}
-        />
-      );
-    }
-    if (pathname === "/about") return <AboutPage />;
-    if (pathname === "/contact") return <ContactPage />;
-    if (pathname === "/faq") return <FaqPage />;
-    if (pathname === "/privacy-policy") return <PrivacyPolicyPage />;
-    if (pathname === "/terms") return <TermsPage />;
-    if (pathname === "/disclaimer") return <DisclaimerPage />;
-    if (pathname === "/resources") return <ResourcesPage />;
-
-    return <NotFoundView path={pathname} />;
-  };
+  const activePolicy = activePolicyKey
+    ? POLICY_PLACEHOLDERS[activePolicyKey]
+    : null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-canvas)] text-[var(--color-ink)]">
+    <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink)]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--color-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -127,11 +60,25 @@ function AppShell() {
 
       <Navbar />
 
-      <main id="main-content" className="flex-1">
-        {renderPage()}
+      <main id="main-content">
+        <Hero />
+        <ProblemSection />
+        <HowItWorksSection />
+        <PricingSection
+          onPlaceholderCheckout={openCheckoutNotice}
+          onOpenRefund={() => setActivePolicyKey("refund")}
+        />
+        <IncludedSection />
+        <PreviewSection onSelectSample={setActiveSample} />
+        <EmailCaptureSection
+          onOpenPrivacy={() => setActivePolicyKey("privacy")}
+        />
+        <TrustSection />
+        <FaqSection />
+        <FinalCtaSection />
       </main>
 
-      <Footer />
+      <Footer onOpenPolicy={setActivePolicyKey} />
       <StickyMobileCta />
 
       {/* Polar Checkout Placeholder Notice Modal */}
@@ -167,7 +114,7 @@ function AppShell() {
                 </code>
                 :
               </p>
-              <pre className="whitespace-pre-wrap break-all rounded-md border border-[var(--color-border)] bg-[var(--color-canvas)] p-3.5 text-xs text-[var(--color-navy)]">
+              <pre className="overflow-x-auto rounded-md border border-[var(--color-border)] bg-[var(--color-canvas)] p-3.5 text-xs text-[var(--color-navy)]">
                 {`export const ${activeCheckoutConfig.constantName} = "${activeCheckoutConfig.url}";`}
               </pre>
               <p>
@@ -189,14 +136,83 @@ function AppShell() {
           </>
         ) : null}
       </Modal>
-    </div>
-  );
-}
 
-export default function App() {
-  return (
-    <RouterProvider>
-      <AppShell />
-    </RouterProvider>
+      {/* Working Document Sample Lightbox Modal */}
+      <Modal
+        isOpen={Boolean(activeSample)}
+        onClose={() => setActiveSample(null)}
+        title={activeSample?.title ?? ""}
+        subtitle={activeSample?.tag}
+        maxWidthClass="max-w-2xl"
+      >
+        {activeSample ? (
+          <div>
+            <div className="overflow-hidden rounded-lg border border-[var(--color-border)]">
+              <WorkingSampleSheet id={activeSample.id} enlarged />
+            </div>
+            <p className="mt-4 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
+              {activeSample.caption}
+            </p>
+          </div>
+        ) : null}
+      </Modal>
+
+      {/* Legal & Policy Placeholder Modal */}
+      <Modal
+        isOpen={Boolean(activePolicy)}
+        onClose={() => setActivePolicyKey(null)}
+        title={activePolicy?.title ?? ""}
+        subtitle={activePolicy?.summary}
+      >
+        {activePolicy ? (
+          <div className="space-y-5">
+            {activePolicy.sections.map((section) => (
+              <div key={section.heading}>
+                <h3 className="text-base font-semibold text-[var(--color-navy)]">
+                  {section.heading}
+                </h3>
+                <p className="mt-1.5 text-sm leading-[1.65] text-[var(--color-ink-secondary)]">
+                  {section.body}
+                </p>
+              </div>
+            ))}
+            {activePolicy.key === "contact" ? (
+              <div className="space-y-4 border-t border-[var(--color-border-subtle)] pt-4">
+                <div>
+                  <h3 className="text-base font-semibold text-[var(--color-navy)]">
+                    Founder
+                  </h3>
+                  <p className="mt-1 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
+                    Connect with the person behind Kinsembly on LinkedIn.
+                  </p>
+                  <FounderLinkedInLink
+                    name={FOUNDER_CONFIG.name}
+                    role={FOUNDER_CONFIG.role}
+                    url={FOUNDER_CONFIG.linkedInUrl}
+                    className="mt-2 min-h-[36px]"
+                  />
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold text-[var(--color-navy)]">
+                    Connect With Kinsembly
+                  </h3>
+                  <p className="mt-1 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
+                    Follow Kinsembly on our official social media channels.
+                  </p>
+                  <SocialLinks showLabels className="mt-3" />
+                </div>
+              </div>
+            ) : null}
+            <div className="border-t border-[var(--color-border-subtle)] pt-4 text-xs text-[var(--color-ink-muted)]">
+              Edit policy content in{" "}
+              <code className="rounded bg-[var(--color-surface-muted)] px-1.5 py-0.5 text-[var(--color-navy)]">
+                src/config/siteConfig.ts
+              </code>{" "}
+              before launching publicly.
+            </div>
+          </div>
+        ) : null}
+      </Modal>
+    </div>
   );
 }
