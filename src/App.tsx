@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { BuyButton } from "./components/BuyButton";
 import { CHECKOUT_URLS, FOUNDER_LINKEDIN, SUPPORT_EMAIL, isCheckoutReady } from "./config/siteConfig";
 import { FAQ, OFFERS, PROBLEMS, SAMPLE_PAGES, STEPS } from "./data/landingContent";
+import { REFUND_POLICY } from "./data/refundPolicy";
 import { trackEvent } from "./utils/analytics";
 
 const wrap = "mx-auto max-w-5xl px-4 sm:px-6";
@@ -130,6 +131,18 @@ export default function App() {
             <BuyButton tier={1} label="Get the Starter Kit for $29.99" />
           </div>
         </section>
+
+        <section id="refund-policy" className={`${wrap} max-w-3xl scroll-mt-4 border-t border-[var(--color-border)] py-12 text-sm leading-relaxed text-[var(--color-ink-secondary)]`}>
+          <h2 className="text-2xl font-medium text-[var(--color-navy)]">Kinsembly Refund Policy</h2>
+          <p className="mt-2">Last updated: {REFUND_POLICY.updated}</p>
+          <p className="mt-3">{REFUND_POLICY.intro}</p>
+          {REFUND_POLICY.sections.map((section) => (
+            <div key={section.title} className="mt-6">
+              <h3 className="text-base font-semibold text-[var(--color-navy)]">{section.title}</h3>
+              {section.paragraphs.map((text) => <p key={text} className="mt-2">{text}</p>)}
+            </div>
+          ))}
+        </section>
       </main>
 
       <footer className={`${wrap} border-t border-[var(--color-border)] py-8 text-sm text-[var(--color-ink-muted)]`}>
@@ -138,7 +151,7 @@ export default function App() {
           tax, insurance or Medicare advice.
         </p>
         <p className="mt-2">
-          © {new Date().getFullYear()} Kinsembly. <a className="underline" href={FOUNDER_LINKEDIN}>Founder: Emmanuel Tuyishimire</a>
+          © {new Date().getFullYear()} Kinsembly. <a className="underline" href="#refund-policy">Refund policy</a> · <a className="underline" href={FOUNDER_LINKEDIN}>Founder: Emmanuel Tuyishimire</a>
           {SUPPORT_EMAIL && <> · <a className="underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></>}
         </p>
       </footer>

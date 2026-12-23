@@ -1,5 +1,5 @@
 /** Every count and feature here must match the files buyers actually receive. */
-import { REFUND_POLICY, type TierId } from "../config/siteConfig";
+import { type TierId } from "../config/siteConfig";
 
 export const PROBLEMS = [
   "“Let me know what I can do,” and then nothing changes.",
@@ -97,5 +97,5 @@ export const FAQ = [
     q: "I live outside the United States.",
     a: "The worksheets and scripts can be used anywhere, but the outside-help and safety resources listed in them are for the United States.",
   },
-  ...(REFUND_POLICY ? [{ q: "What is the refund policy?", a: REFUND_POLICY }] : []),
+  { q: "What is the refund policy?", a: "You can request a refund within 10 days of purchase. Approval is not automatic. The full refund policy is at the bottom of this page." },
 ];
