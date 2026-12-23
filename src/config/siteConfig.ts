@@ -4,7 +4,7 @@
 export const CHECKOUT_URLS = {
   1: "https://buy.polar.sh/polar_cl_7IU8O3s9XpMD9VXryH6RGVMrTuruO0EN1YKPA0kjA6Y", // Caregiver Relief Starter Kit, $29.99
   2: "https://buy.polar.sh/polar_cl_zn8Vuj4tI6g5Ou41YwQDOqn7jAxvypGfLyLFy2GcCFJ", // Family Responsibility Coordination System, $49.99
-  3: "https://buy.polar.sh/polar_cl_9yvV4C5X8jtqggClbCY2sjLUxsA2Y17AzYERW2Y7jUH", // Complete Family Care Coordination System, $99.99
+  3: "https://buy.polar.sh/polar_cl_Tll0SOtKkLKLKLVzYmhivy7rikvganF7CVdcG31Bw8T", // Complete Family Care Coordination System, $99.99
 };
 
 export type TierId = keyof typeof CHECKOUT_URLS;
