@@ -109,9 +109,11 @@ export default function App() {
             <div className="mt-9 grid items-stretch gap-5 md:grid-cols-3">
               {OFFERS.map((offer) => {
                 const promise = offer.tier === 1 ? "See the full load. Make one clear request. Set a limit you can keep." : offer.tier === 2 ? "Give willing family members clear tasks, backups and shared records." : "Keep an existing family arrangement visible, reviewed and moving.";
-                return <article key={offer.tier} id={`plan-${offer.tier}`} className={`scroll-mt-24 flex flex-col overflow-hidden rounded-xl bg-white shadow-editorial ${offer.tier === 1 ? "border-2 border-[var(--color-accent)]" : "border border-[var(--color-border)]"}`}>
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    {offer.tier === 1 && <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">A good place to begin</p>}
+                const featured = offer.tier === 2;
+                return <article key={offer.tier} id={`plan-${offer.tier}`} className={`scroll-mt-24 relative flex flex-col overflow-hidden rounded-xl bg-white shadow-editorial transition-transform duration-200 ${featured ? "z-10 -translate-y-2 border-2 border-[var(--color-accent)] shadow-editorial-elevated md:-translate-y-3" : "border border-[var(--color-border)]"}`}>
+                  {featured && <div className="bg-[var(--color-accent)] px-5 py-2.5 text-center text-xs font-bold uppercase tracking-[0.14em] text-white">Featured for shared care</div>}
+                  <div className={`flex flex-1 flex-col p-5 sm:p-6 ${featured ? "sm:p-7" : ""}`}>
+                    {offer.tier === 1 && <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-ink-muted)]">A good place to begin</p>}
                     <h3 className="font-display text-xl font-medium leading-snug text-[var(--color-navy)]">{offer.name}</h3>
                     <p className="mt-3 text-3xl font-semibold tabular-nums text-[var(--color-navy)]">{offer.price}</p>
                     <p className="mt-3 rounded-md bg-[var(--color-surface-sage)] p-3 text-sm font-semibold leading-relaxed text-[var(--color-accent)]">{promise}</p>
