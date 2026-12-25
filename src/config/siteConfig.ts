@@ -21,7 +21,7 @@ export const EMAIL_FORM_ACTION: string = "https://assets.mailerlite.com/jsonp/17
 export const EMAIL_FIELD_NAME = "fields[email]";
 /** Any hidden inputs your provider's embed code includes, e.g. { "ml-submit": "1" }. */
 export const EMAIL_HIDDEN_FIELDS: Record<string, string> = { "ml-submit": "1", anticsrf: "true" };
-export const GUIDE_DELAY_SECONDS = 60;
+export const GUIDE_DELAY_SECONDS = 30;
 export const GUIDE_URL = "/family-care-workload-audit.pdf";
 
 export const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/emmanueltuyishimire/";
